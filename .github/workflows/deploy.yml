@@ -1,13 +1,15 @@
-# 홈페이지 배포 + 매일 블로그 최신 글 자동 반영
+# 홈페이지 배포 + 블로그 최신 글 자동 반영
 #  - 파일을 올릴 때마다(push) 바로 배포
-#  - 매일 아침 6시(한국 시간)에 블로그 RSS를 읽어 최신 글 10개로 갱신 후 배포
+#  - 하루 4번(한국 시간 06:23 · 12:23 · 18:23 · 00:23) 블로그 RSS를 읽어 최신 글 10개로 갱신 후 배포
+#    (한 번 실패해도 몇 시간 안에 다음 실행이 다시 반영하도록 여러 번 돌림. 정각은 GitHub가 붐벼서 피함)
+#  - 준비(build)와 배포(deploy)를 나눠, GitHub 쪽 일시 오류로 배포가 실패하는 일을 줄임
 name: Deploy homepage
 
 on:
   push:
     branches: [main]
   schedule:
-    - cron: "0 21 * * *"   # UTC 21:00 = 한국 시간 06:00
+    - cron: "23 21,3,9,15 * * *"
   workflow_dispatch:
 
 permissions:
@@ -20,11 +22,8 @@ concurrency:
   cancel-in-progress: false
 
 jobs:
-  deploy:
+  build:
     runs-on: ubuntu-latest
-    environment:
-      name: github-pages
-      url: ${{ steps.deployment.outputs.page_url }}
     steps:
       - uses: actions/checkout@v4
 
@@ -42,6 +41,7 @@ jobs:
             git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
             git add site/assets
             git commit -m "블로그 최신 글 자동 반영"
+            git pull --rebase
             git push
           fi
 
@@ -51,5 +51,12 @@ jobs:
         with:
           path: site
 
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
       - id: deployment
         uses: actions/deploy-pages@v4
