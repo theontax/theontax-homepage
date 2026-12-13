@@ -2,6 +2,7 @@
 #  - 파일을 올릴 때마다(push) 바로 배포
 #  - 하루 4번(한국 시간 06:23 · 12:23 · 18:23 · 00:23) 블로그 RSS를 읽어 최신 글 10개로 갱신 후 배포
 #    (한 번 실패해도 몇 시간 안에 다음 실행이 다시 반영하도록 여러 번 돌림. 정각은 GitHub가 붐벼서 피함)
+#  - 매년 1월 1일·7월 1일에는 인건비 분석기 업종 평균(KOSIS)도 갱신 (update_industry_stats.py)
 #  - 준비(build)와 배포(deploy)를 나눠, GitHub 쪽 일시 오류로 배포가 실패하는 일을 줄임
 name: Deploy homepage
 
@@ -34,13 +35,27 @@ jobs:
       - name: 블로그 최신 글 갱신
         run: python update_blog.py
 
+      # 인건비 분석기 「업종 평균과 비교」 자료: 매년 1월 1일·7월 1일(한국 시간)에 KOSIS Open API로 갱신
+      #  - 저장소 Settings > Secrets > Actions 에 KOSIS_API_KEY 가 있어야 동작 (없으면 건너뜀)
+      #  - 수동 실행(workflow_dispatch) 때도 갱신. 실패해도 홈페이지 배포는 계속
+      - name: 업종 평균(KOSIS) 갱신
+        env:
+          KOSIS_API_KEY: ${{ secrets.KOSIS_API_KEY }}
+        run: |
+          today=$(TZ=Asia/Seoul date +%m%d)
+          if [ -z "$KOSIS_API_KEY" ]; then
+            echo "KOSIS_API_KEY 없음: 건너뜀"
+          elif [ "$today" = "0101" ] || [ "$today" = "0701" ] || [ "${{ github.event_name }}" = "workflow_dispatch" ]; then
+            python update_industry_stats.py || echo "KOSIS 갱신 실패: 기존 자료 유지"
+          fi
+
       - name: 바뀐 글이 있으면 저장
         run: |
           if [ -n "$(git status --porcelain site/assets)" ]; then
             git config user.name "theontax-bot"
             git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
             git add site/assets
-            git commit -m "블로그 최신 글 자동 반영"
+            git commit -m "자동 갱신: 블로그 최신 글·업종 평균"
             git pull --rebase
             git push
           fi
