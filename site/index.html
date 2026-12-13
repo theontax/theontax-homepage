@@ -182,24 +182,15 @@
   .svc-label p { flex-basis: 100%; margin: 4px 0 0; font-size: 15px; color: var(--muted); }
   .head-sub { margin-top: 140px; }
 
-  /* 절세 도구: 남색 띠 위에 도구 카드 (노랑은 남색 배경 위에서만) */
-  section.tools-band { background: var(--navy); color: rgba(255,255,255,.78); }
-  .tools-band .head h2 { color: var(--white); }
-  .tools-band .head .en { color: var(--yellow); }
-  .tools-band .head p { color: rgba(255,255,255,.6); }
-  .tools { display: grid; grid-template-columns: repeat(3, 1fr); gap: 28px; }
-  .tool { display: flex; flex-direction: column; border: 1px solid rgba(255,255,255,.22); padding: 34px 30px 30px; transition: border-color .25s, background .25s; }
-  a.tool:hover { border-color: var(--yellow); background: rgba(255,255,255,.04); }
-  .tool .num { font-family: var(--latin); font-size: 22px; color: var(--yellow); }
-  .tool h3 { font-family: var(--serif); font-weight: 600; font-size: 21px; color: var(--white); margin: 10px 0 12px; }
-  .tool p { margin: 0 0 18px; font-size: 15px; }
-  .tool small { display: block; font-size: 13.5px; color: rgba(255,255,255,.5); line-height: 1.9; }
-  .tool .go { margin-top: auto; padding-top: 24px; display: inline-flex; align-items: center; gap: 8px; font-weight: 600; font-size: 14.5px; color: var(--yellow); }
-  .tool .lock { display: inline-block; font-size: 12px; letter-spacing: .5px; border: 1px solid rgba(255,205,74,.5); color: var(--yellow); padding: 2px 9px; margin-left: 8px; vertical-align: 3px; font-family: var(--sans); font-weight: 600; }
-  .tool.soon { border-style: dashed; color: rgba(255,255,255,.45); }
-  .tool.soon h3 { color: rgba(255,255,255,.55); }
-  .tools-note { text-align: center; margin: 44px 0 0; font-size: 14.5px; color: rgba(255,255,255,.6); }
-  .tools-note a { color: var(--yellow); border-bottom: 1px solid rgba(255,205,74,.5); }
+  /* 절세 도구: 업무분야·절세 컨설팅과 같은 선(svc) 틀 */
+  a.svc.tool { display: flex; flex-direction: column; transition: background .25s; }
+  a.svc.tool:hover h3 { color: var(--gold); }
+  .svc .lock { display: inline-block; font-family: var(--sans); font-size: 12px; font-weight: 600; letter-spacing: .5px; color: var(--gold); border: 1px solid var(--gold); padding: 1px 8px; margin-left: 8px; vertical-align: 3px; }
+  .svc .go { margin-top: auto; padding: 18px 0 8px; display: inline-flex; align-items: center; gap: 8px; font-size: 14.5px; font-weight: 600; color: var(--ink); }
+  a.svc.tool:hover .go { color: var(--gold); }
+  .svc.soon h3, .svc.soon p { color: var(--muted); }
+  .tools-note { text-align: center; margin: 56px 0 0; font-size: 15px; color: var(--muted); }
+  .tools-note a { color: var(--ink); font-weight: 600; border-bottom: 1px solid var(--ink); }
 
   /* 인사이트 */
   /* 최신 글 슬라이드: 옆으로 넘기거나 자동으로 한 칸씩 넘어간다 */
@@ -283,7 +274,6 @@
     .svc:nth-child(even), .services-3 .svc:nth-child(even) { padding-left: 30px; border-left: 1px solid var(--line); }
     .svc:nth-child(n+3), .services-3 .svc:nth-child(n+3) { border-top: 1px solid var(--line); padding-top: 34px; }
     .principles { grid-template-columns: 1fr; gap: 34px; }
-    .tools { grid-template-columns: 1fr 1fr; }
     .posts { --per: 2.4; }
     .contact { grid-template-columns: 1fr; gap: 60px; }
   }
@@ -293,7 +283,6 @@
     section.block { padding: 96px 0; }
     .head { margin-bottom: 52px; }
     .services, .services-3 { grid-template-columns: 1fr; }
-    .tools { grid-template-columns: 1fr; }
     .svc, .svc + .svc, .services-3 .svc:nth-child(n) { padding: 30px 0 6px; border-left: 0; }
     .pnum { font-size: 44px; }
     .svc + .svc { border-top: 1px solid var(--line); }
@@ -445,26 +434,26 @@
 </section>
 
 <!-- 절세 도구 -->
-<section class="block tools-band" id="tools">
+<section class="block hanji" id="tools">
   <div class="wrap">
     <div class="head"><div class="en">TAX TOOLS</div><h2>절세 도구</h2><p>결정하기 전에, 숫자부터 확인해 보세요.</p></div>
-    <div class="tools">
-      <a class="tool" href="tools/labor-cost.html">
+    <div class="services services-3">
+      <a class="svc tool" href="tools/labor-cost.html">
         <div class="num">01</div>
         <h3>인건비 분석기<span class="lock">비밀번호</span></h3>
         <p>직원 한 명을 뽑으면 매달 실제로 얼마가 나갈까요? 지원금까지 반영해 계산합니다.</p>
         <small>4대보험 · 퇴직금 · 연차 · 식대<br>청년일자리도약장려금 · 두루누리 · 통합고용세액공제</small>
         <span class="go">계산해 보기 <svg class="i"><use href="#i-arrow"/></svg></span>
       </a>
-      <div class="tool soon"><div class="num">02</div><h3>준비 중</h3><p>새로운 절세 도구를 준비하고 있습니다.</p></div>
-      <div class="tool soon"><div class="num">03</div><h3>준비 중</h3><p>새로운 절세 도구를 준비하고 있습니다.</p></div>
+      <div class="svc soon"><div class="num">02</div><h3>준비 중</h3><p>새로운 절세 도구를 준비하고 있습니다.</p></div>
+      <div class="svc soon"><div class="num">03</div><h3>준비 중</h3><p>새로운 절세 도구를 준비하고 있습니다.</p></div>
     </div>
-    <p class="tools-note">비밀번호는 <a href="https://pf.kakao.com/_xlhkrxj/chat" target="_blank" rel="noopener">카카오톡 채널 「더온 세무회계」</a>에<br>「인건비 분석기 비밀번호 요청드립니다.」라고 보내주시면 알려드립니다.</p>
+    <p class="tools-note">비밀번호는 <a href="https://pf.kakao.com/_xlhkrxj/chat" target="_blank" rel="noopener">카카오톡 채널 「더온 세무회계」</a> 채팅방을 열고<br>아래 메뉴에서 「인건비 분석기」를 누르시면 비밀번호가 바로 전송됩니다.</p>
   </div>
 </section>
 
 <!-- 상담 · 오시는 길 -->
-<section class="block hanji" id="contact">
+<section class="block" id="contact">
   <div class="wrap">
     <div class="head"><div class="en">CONTACT</div><h2>상담 문의</h2></div>
     <div class="contact">
@@ -589,7 +578,6 @@
       ['.career li', 60],
       ['.pr', 120],
       ['.svc', 120],
-      ['.tool', 120],
       ['.tools-note'],
       ['.post', 110],
       ['.car-nav, .more', 120],
