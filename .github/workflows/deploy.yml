@@ -51,10 +51,10 @@ jobs:
 
       - name: 바뀐 글이 있으면 저장
         run: |
-          if [ -n "$(git status --porcelain site/assets)" ]; then
+          if [ -n "$(git status --porcelain site/assets site/index.html)" ]; then
             git config user.name "theontax-bot"
             git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-            git add site/assets
+            git add site/assets site/index.html
             git commit -m "자동 갱신: 블로그 최신 글·업종 평균"
             git pull --rebase
             git push

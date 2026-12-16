@@ -30,6 +30,7 @@
 {
   "@context": "https://schema.org",
   "@type": "AccountingService",
+  "@id": "https://theontax.com/#organization",
   "name": "더온 세무회계",
   "alternateName": "THEON TAX ACCOUNTING",
   "url": "https://theontax.com/",
@@ -39,7 +40,7 @@
   "email": "theontax@theontax.com",
   "address": {
     "@type": "PostalAddress",
-    "streetAddress": "광덕대로 187, 611호",
+    "streetAddress": "단원구 광덕대로 187 장은타워 611호",
     "addressLocality": "안산시",
     "addressRegion": "경기도",
     "postalCode": "15461",
@@ -52,11 +53,50 @@
     "opens": "09:00",
     "closes": "18:00"
   }],
+  "areaServed": { "@type": "Country", "name": "대한민국" },
+  "knowsAbout": ["기장·신고 대행", "법인세", "종합소득세", "부가가치세", "양도소득세", "상속세", "증여세", "경정청구", "창업·법인 설립", "세무조사 대응", "조세불복", "가업승계", "가족법인", "명의신탁주식 회수", "비상장주식 평가", "자기주식 취득"],
   "employee": [
-    { "@type": "Person", "name": "이준원", "jobTitle": "세무사" },
-    { "@type": "Person", "name": "신유나", "jobTitle": "세무사" }
+    {
+      "@type": "Person",
+      "@id": "https://theontax.com/#lee-junwon",
+      "name": "이준원",
+      "jobTitle": "대표세무사",
+      "image": "https://theontax.com/assets/profile-1.jpg",
+      "url": "https://theontax.com/#about",
+      "worksFor": { "@id": "https://theontax.com/#organization" },
+      "hasCredential": { "@type": "EducationalOccupationalCredential", "credentialCategory": "세무사" },
+      "affiliation": [
+        { "@type": "Organization", "name": "한국세무사고시회", "description": "비상임이사" },
+        { "@type": "GovernmentOrganization", "name": "국세청", "description": "홈택스 자문단 · 국민참여단" },
+        { "@type": "GovernmentOrganization", "name": "중부지방국세청", "description": "적극행정 우수사례 심사위원" }
+      ],
+      "description": "더온 세무회계 대표세무사. 한국세무사고시회 비상임이사, 전문자격출제 능력평가전문가, 국세청 홈택스 자문단·국민참여단, 중부청 적극행정 우수사례 심사위원. 前 세무사 시험 문제선정 및 편집위원, 前 세무법인 두리 세무사.",
+      "alumniOf": { "@type": "Organization", "name": "세무법인 두리" }
+    },
+    {
+      "@type": "Person",
+      "@id": "https://theontax.com/#shin-yuna",
+      "name": "신유나",
+      "jobTitle": "대표세무사",
+      "image": "https://theontax.com/assets/profile-2.jpg",
+      "url": "https://theontax.com/#about",
+      "worksFor": { "@id": "https://theontax.com/#organization" },
+      "hasCredential": { "@type": "EducationalOccupationalCredential", "credentialCategory": "세무사" },
+      "description": "더온 세무회계 대표세무사. 안산시 지방세심의위원. 前 세무법인 혜움 세무사, 前 세무법인 세인 세무사.",
+      "alumniOf": [
+        { "@type": "Organization", "name": "세무법인 혜움" },
+        { "@type": "Organization", "name": "세무법인 세인" }
+      ]
+    }
   ],
-  "sameAs": ["https://blog.naver.com/leetax_", "https://pf.kakao.com/_xlhkrxj"]
+  "founder": [{ "@id": "https://theontax.com/#lee-junwon" }, { "@id": "https://theontax.com/#shin-yuna" }],
+  "sameAs": [
+    "https://blog.naver.com/leetax_",
+    "https://pf.kakao.com/_xlhkrxj",
+    "https://www.instagram.com/theontax/",
+    "https://soomgo.com/profile/users/9976269",
+    "https://maps.google.com/?cid=1441978912784297545"
+  ]
 }
 </script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -447,7 +487,18 @@
   <div class="wrap">
     <div class="head"><div class="en">INSIGHTS</div><h2>절세매니아</h2><p>매달 꼭 알아야 할 세무 일정과 절세 정보를 직접 정리합니다.</p></div>
     <div class="carousel">
-      <div class="posts" id="posts" aria-label="최신 블로그 글"></div>
+      <div class="posts" id="posts" aria-label="최신 블로그 글"><!-- POSTS:START -->
+        <a class="post" href="https://blog.naver.com/leetax_/224498590714" target="_blank" rel="noopener" title="2026년 11월 세무일정 총정리 (종합소득세 중간예납, 8월말 결산법인 법인세, 3월말 결산법인 중간예납, 원천세 등)"><div class="thumb"><img src="assets/blog/post-01.png" alt="" loading="lazy"></div><span class="cat">기장대리</span><h3>2026년 11월 세무일정 총정리</h3><time>2026.11.30</time></a>
+        <a class="post" href="https://blog.naver.com/leetax_/224456847831" target="_blank" rel="noopener" title="2026년 10월 세무일정 총정리 (원천세, 근로내용 확인신고, 개별소비세·주세)"><div class="thumb"><img src="assets/blog/post-02.png" alt="" loading="lazy"></div><span class="cat">기장대리</span><h3>2026년 10월 세무일정 총정리</h3><time>2026.10.28</time></a>
+        <a class="post" href="https://blog.naver.com/leetax_/224443839357" target="_blank" rel="noopener" title="2026년 세제개편안, 사업자가 꼭 봐야 할 항목 총정리 (신용카드 매출세액공제 축소, 프리랜서 원천세 2%, 접대비 기준 상향 등)"><div class="thumb"><img src="assets/blog/post-03.png" alt="" loading="lazy"></div><span class="cat">기장대리</span><h3>2026년 세제개편안, 사업자가 꼭 봐야 할 항목 총정리</h3><time>2026.10.16</time></a>
+        <a class="post" href="https://blog.naver.com/leetax_/224427480507" target="_blank" rel="noopener" title="2026년 9월 세무일정 총정리 (6월말 결산법인 법인세 신고, 종부세 합산배제·과세특례 신고, 재산세 납부 등)"><div class="thumb"><img src="assets/blog/post-04.png" alt="" loading="lazy"></div><span class="cat">기장대리</span><h3>2026년 9월 세무일정 총정리</h3><time>2026.09.30</time></a>
+        <a class="post" href="https://blog.naver.com/leetax_/224424975972" target="_blank" rel="noopener" title="주민세 사업소분 놓치셨나요? 주민세 대상·세액·가산세 총정리"><div class="thumb"><img src="assets/blog/post-05.png" alt="" loading="lazy"></div><span class="cat">재산제세</span><h3>주민세 사업소분 놓치셨나요? 주민세 대상·세액·가산세 총정리</h3><time>2026.09.28</time></a>
+        <a class="post" href="https://blog.naver.com/leetax_/224396348380" target="_blank" rel="noopener" title="2026년 8월 세무일정 총정리 (종합소득세 분납분 납부, 법인세 중간예납 신고·납부, 양도소득세 예정신고·납부 등)"><div class="thumb"><img src="assets/blog/post-06.png" alt="" loading="lazy"></div><span class="cat">기장대리</span><h3>2026년 8월 세무일정 총정리</h3><time>2026.08.31</time></a>
+        <a class="post" href="https://blog.naver.com/leetax_/224382204366" target="_blank" rel="noopener" title="2026년 7월 세무일정 총정리 (종합소득세 신고, 개인지방소득세 신고, 법인세 신고, 성실신고확인 대상 종합소득세 신고 등)"><div class="thumb"><img src="assets/blog/post-07.png" alt="" loading="lazy"></div><span class="cat">기장대리</span><h3>2026년 7월 세무일정 총정리</h3><time>2026.08.18</time></a>
+        <a class="post" href="https://blog.naver.com/leetax_/224332036733" target="_blank" rel="noopener" title="2026년 6월 세무일정 총정리 (종합소득세 신고, 개인지방소득세 신고, 법인세 신고, 성실신고확인 대상 종합소득세 신고 등)"><div class="thumb"><img src="assets/blog/post-08.png" alt="" loading="lazy"></div><span class="cat">기장대리</span><h3>2026년 6월 세무일정 총정리</h3><time>2026.06.30</time></a>
+        <a class="post" href="https://blog.naver.com/leetax_/224330868451" target="_blank" rel="noopener" title="2026년 5월 세무일정 총정리 (종합소득세 신고, 개인지방소득세 신고, 법인세 중간예납, 법인세 분납 등)"><div class="thumb"><img src="assets/blog/post-09.png" alt="" loading="lazy"></div><span class="cat">기장대리</span><h3>2026년 5월 세무일정 총정리</h3><time>2026.06.29</time></a>
+        <a class="post" href="https://blog.naver.com/leetax_/224278151482" target="_blank" rel="noopener" title="2026년 4월 세무일정 총정리 (부가세 신고, 법인세 신고, 법인지방소득세 신고, 공익법인 세무확인서 등 제출)"><div class="thumb"><img src="assets/blog/post-10.png" alt="" loading="lazy"></div><span class="cat">기장대리</span><h3>2026년 4월 세무일정 총정리</h3><time>2026.05.07</time></a>
+      <!-- POSTS:END --></div>
       <div class="car-nav">
         <button type="button" class="car-prev" aria-label="이전 글"><svg class="i"><use href="#i-arrow"/></svg></button>
         <div class="car-progress"><span></span></div>
