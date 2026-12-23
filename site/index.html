@@ -266,19 +266,19 @@
   .link-btn:hover { color: var(--gold); border-color: var(--gold); }
 
   /* 상담 · 오시는 길 */
-  /* 고객 후기: 천천히 옆으로 흐르고, 마우스를 올리거나 누르면 멈춘다 */
-  .reviews { overflow: hidden; -webkit-mask: linear-gradient(90deg, transparent, #000 5%, #000 95%, transparent); mask: linear-gradient(90deg, transparent, #000 5%, #000 95%, transparent); }
-  .reviews .run { display: flex; width: max-content; animation: reviews 110s linear infinite; }
-  .reviews:hover .run, .reviews:focus-visible .run, .reviews.paused .run { animation-play-state: paused; }
-  @keyframes reviews { to { transform: translateX(-50%); } }
+  /* 고객 후기: 천천히 옆으로 흐르고, 직접 옆으로 밀거나 버튼으로도 넘긴다 */
+  .reviews { overflow-x: auto; scrollbar-width: none; -webkit-mask: linear-gradient(90deg, transparent, #000 5%, #000 95%, transparent); mask: linear-gradient(90deg, transparent, #000 5%, #000 95%, transparent); }
+  .reviews::-webkit-scrollbar { display: none; }
+  .reviews .run { display: flex; width: max-content; }
   .review { flex: none; width: 340px; margin: 0 24px 0 0; padding: 28px; background: var(--white); border: 1px solid var(--line); display: flex; flex-direction: column; }
   .review .top { display: flex; justify-content: space-between; align-items: center; }
   .review .top span { font-size: 14.5px; font-weight: 600; color: var(--gold); }
   .review .top i { font-style: normal; font-size: 15px; letter-spacing: 1px; color: #E0A92E; }
-  .review blockquote { margin: 16px 0 22px; font-size: 16px; line-height: 1.75; color: var(--ink); }
-  .review figcaption { margin-top: auto; font-size: 14px; opacity: .7; }
-  @media (max-width: 760px) { .review { width: 290px; padding: 24px; margin-right: 16px; } }
-  @media (prefers-reduced-motion: reduce) { .reviews { overflow-x: auto; } .reviews .run { animation: none; } }
+  .review blockquote { margin: 16px 0 0; font-size: 16px; line-height: 1.75; color: var(--ink); display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 9; overflow: hidden; }
+  .review.open blockquote { display: block; }
+  .review button { align-self: flex-start; margin-top: 8px; padding: 4px 0; background: none; border: 0; font: inherit; font-size: 14.5px; font-weight: 600; color: var(--ink); text-decoration: underline; text-underline-offset: 4px; cursor: pointer; }
+  .review figcaption { margin-top: auto; padding-top: 22px; font-size: 14px; opacity: .7; }
+  @media (max-width: 760px) { .review { width: 300px; padding: 24px; margin-right: 16px; } }
 
   .contact { display: grid; grid-template-columns: 1fr 1fr; gap: 90px; }
   .contact h3 { font-family: var(--serif); font-weight: 500; font-size: clamp(24px, 2.4vw, 30px); color: var(--ink); margin: 0 0 16px; line-height: 1.5; }
@@ -392,8 +392,8 @@
       <a href="#about">소개</a>
       <a href="#services">업무분야</a>
       <a href="#tools">절세 도구</a>
-      <a href="column/">칼럼</a>
       <a href="#insight">인사이트</a>
+      <a href="column/">칼럼</a>
       <a class="contact" href="#contact">상담 문의</a>
     </nav>
     <button class="menu-toggle" aria-label="메뉴 열기"><svg class="i"><use href="#i-menu"/></svg></button>
@@ -575,21 +575,144 @@
 <!-- 고객 후기: 숨고·구글·네이버 원문 그대로. 새 후기는 <figure class="review"> 한 줄만 추가하면 된다 (이어 보이는 복사본과 속도는 스크립트가 맞춘다) -->
 <section class="block hanji" id="reviews">
   <div class="wrap">
-    <div class="head"><div class="en">REVIEWS</div><h2>고객 후기</h2><p>숨고·구글·네이버에 남겨 주시는 후기를 이곳에 모읍니다.</p></div>
+    <div class="head"><div class="en">REVIEWS</div><h2>고객 후기</h2><p>숨고·구글·네이버에 직접 남겨 주시는 후기</p></div>
     <div class="reviews" tabindex="0" aria-label="고객 후기 목록">
       <div class="run">
-        <figure class="review"><div class="top"><span>기장대행</span><i role="img" aria-label="별점 5점">★★★★★</i></div><blockquote>세무사님이 친절하고 전문적으로 상담해주셔서 사업 시작할 때부터 큰 도움이 되었어요 급한 기한후신고나 수정신고도 빠르게 처리해주셔서 안심할 수 있었고 환급 부분까지 챙겨주셔서 만족했어요 기장을 맡기면서 사업에만 집중할 수 있게 된 점도 장점이라 믿고 맡길 수 있는 세무사님이에요 추천드립니다!</blockquote><figcaption>이** 님</figcaption></figure>
-        <figure class="review"><div class="top"><span>부가가치세</span><i role="img" aria-label="별점 5점">★★★★★</i></div><blockquote>이번에 부가세 신고기한을 놓치는바람에 기한후 신고를 하게됐어요 ㅠ 다른데 서류들어가야하는게 있어서 급하게 요청드렸었는데 빠르게 처리해주셔서 무사히 일처리를 했습니다 피드백 잘 해주시고 꼼꼼하게 해주십니다! 다음번 신고때에도 부탁드릴게요 😊</blockquote><figcaption>박** 님</figcaption></figure>
-        <figure class="review"><div class="top"><span>증여세</span><i role="img" aria-label="별점 5점">★★★★★</i></div><blockquote>처음에는 간단한 문의만 드리려고 했는데, 증여세 신고뿐만 아니라 전반적인 세무 흐름까지 이해하기 쉽게 설명해 주셔서 정말 많은 도움이 되었어요. 덕분에 궁금했던 부분이 한 번에 정리되었고, 신뢰가 생겼네요.앞으로 증여세 신고는 세무사님께 계속 맡기려고요! 감사합니다☺️</blockquote><figcaption>바** 님</figcaption></figure>
-        <figure class="review"><div class="top"><span>창업</span><i role="img" aria-label="별점 5점">★★★★★</i></div><blockquote>처음 사업자등록증 만드는거 부터 모든게 다 처음이라 ㅠ̑̈ㅠ̑̈ 헷갈리는게 너무너무 많았는데,필요한 부분만 다 확실하게 말씀해주셔서 너무 잘 처리할 수 있었습니다!! 너무 감사드려요😁</blockquote><figcaption>김** 님</figcaption></figure>
-        <figure class="review"><div class="top"><span>신고대행</span><i role="img" aria-label="별점 5점">★★★★★</i></div><blockquote>처음엔 간단하게 문의만 하려던 거였는데, 상담하다 보니 전체적인 세무 흐름까지 자세히 짚어주셔서 많이 배웠네여^^ 혼자 신고하려다 막혀서 맡겼는데, 놓치고 있던 부분까지 챙겨주셔서 생각지도 못한 도움을 받았어요. 여러 군데 알아봤지만 설명 방식이나 대응 속도도 빠르셨고 담번에도 믿고 계속 맡기고 싶어요!</blockquote><figcaption>신** 님</figcaption></figure>
-        <figure class="review"><div class="top"><span>절세 상담</span><i role="img" aria-label="별점 5점">★★★★★</i></div><blockquote>세금 절세 관련하여 상담 요청드렸습니다. 계약전에 상담부터 제가 원하는 방향에 대해서 이해도가 높으셨고 매입이 많지 않은 업종이다 보니 효율적인 방법을 찾고 싶었는데 계약 후 꼼꼼하게 상담해주셔서 큰 도움이 되었습니다. 추후 또 문의드리겠습니다. 감사합니다~</blockquote><figcaption>강** 님</figcaption></figure>
-        <figure class="review"><div class="top"><span>환급</span><i role="img" aria-label="별점 5점">★★★★★</i></div><blockquote>지인 추천으로 기장대행 상담 문의드렸는데 응대도 너무 빠르시고 친절하셔서 좋았어요. 혼자 신고하다가 포기했는데 맡기길 잘했네요~! 생각지도 못했던 환급도 받게 해주셔서 감사합니다!! ㅎㅎ</blockquote><figcaption>부** 님</figcaption></figure>
-        <figure class="review"><div class="top"><span>첫 사업</span><i role="img" aria-label="별점 5점">★★★★★</i></div><blockquote>사업이 처음이라 아무것도 몰랐는데 너무 꼼꼼하게 잘 상담해주셨어요 심지어 저는 지금 신고 안해도 되는 사업자라 비용이 따로 발생하지 않았는데도 제가 초보 사업자란걸 아시고 앞으로 어떻게 해야되는지까지 알려주셔서 너무 너무 감사했어요! 내년 신고 기간에 꼭 다시 의뢰하고자 숨고님 저장해뒀어요! ㅎㅎ</blockquote><figcaption>박** 님</figcaption></figure>
-        <figure class="review"><div class="top"><span>환급</span><i role="img" aria-label="별점 5점">★★★★★</i></div><blockquote>일단 응대도 빠르고 진행 상황을 계속 공유해주셔서 좋고 생각보다 훨씬 자세하게 설명해주시면서 세무 방향까지 잡아주셔서 큰 도움이 된거같아요ㅎㅎ 제가 놓친 부분까지 꼼꼼하게 챙겨주셔서 환급도 받으니 믿고 맡기기 최고입니다!!!</blockquote><figcaption>S** 님</figcaption></figure>
-        <figure class="review"><div class="top"><span>신고대행</span><i role="img" aria-label="별점 5점">★★★★★</i></div><blockquote>정말 급하게 해결해야할 상황 이었는데 , 아주 신속하고 빠르게 대응해주신 덕분에, 날짜 기간에 맞춰 잘 처리 할 수 있었네요. 일반인이 잘 모르는 부분도 알기 쉽게 설명 해주시고 , 어떻게 되어가는지 진행 과정도 그 때마다 바로 알려주셔서 해결이 어려운 부분도 정말 잘 마무리했습니다. 앞으로도 잘 부탁 드릴게요. 감사합니다.</blockquote><figcaption>태** 님</figcaption></figure>
+        <figure class="review"><div class="top"><i role="img" aria-label="별점 5점">★★★★★</i><span>기장대행</span></div><blockquote>세무사님이 친절하고 전문적으로 상담해주셔서 사업 시작할 때부터 큰 도움이 되었어요 급한 기한후신고나 수정신고도 빠르게 처리해주셔서 안심할 수 있었고 환급 부분까지 챙겨주셔서 만족했어요 기장을 맡기면서 사업에만 집중할 수 있게 된 점도 장점이라 믿고 맡길 수 있는 세무사님이에요 추천드립니다!</blockquote><figcaption>이** 님</figcaption></figure>
+        <figure class="review"><div class="top"><i role="img" aria-label="별점 5점">★★★★★</i><span>부가가치세</span></div><blockquote>이번에 부가세 신고기한을 놓치는바람에 기한후 신고를 하게됐어요 ㅠ 다른데 서류들어가야하는게 있어서 급하게 요청드렸었는데 빠르게 처리해주셔서 무사히 일처리를 했습니다 피드백 잘 해주시고 꼼꼼하게 해주십니다! 다음번 신고때에도 부탁드릴게요 😊</blockquote><figcaption>박** 님</figcaption></figure>
+        <figure class="review"><div class="top"><i role="img" aria-label="별점 5점">★★★★★</i><span>증여세</span></div><blockquote>처음에는 간단한 문의만 드리려고 했는데, 증여세 신고뿐만 아니라 전반적인 세무 흐름까지 이해하기 쉽게 설명해 주셔서 정말 많은 도움이 되었어요. 덕분에 궁금했던 부분이 한 번에 정리되었고, 신뢰가 생겼네요.앞으로 증여세 신고는 세무사님께 계속 맡기려고요! 감사합니다☺️</blockquote><figcaption>바** 님</figcaption></figure>
+        <figure class="review"><div class="top"><i role="img" aria-label="별점 5점">★★★★★</i><span>창업</span></div><blockquote>처음 사업자등록증 만드는거 부터 모든게 다 처음이라 ㅠ̑̈ㅠ̑̈ 헷갈리는게 너무너무 많았는데,필요한 부분만 다 확실하게 말씀해주셔서 너무 잘 처리할 수 있었습니다!! 너무 감사드려요😁</blockquote><figcaption>김** 님</figcaption></figure>
+        <figure class="review"><div class="top"><i role="img" aria-label="별점 5점">★★★★★</i><span>신고대행</span></div><blockquote>처음엔 간단하게 문의만 하려던 거였는데, 상담하다 보니 전체적인 세무 흐름까지 자세히 짚어주셔서 많이 배웠네여^^ 혼자 신고하려다 막혀서 맡겼는데, 놓치고 있던 부분까지 챙겨주셔서 생각지도 못한 도움을 받았어요. 여러 군데 알아봤지만 설명 방식이나 대응 속도도 빠르셨고 담번에도 믿고 계속 맡기고 싶어요!</blockquote><figcaption>신** 님</figcaption></figure>
+        <figure class="review"><div class="top"><i role="img" aria-label="별점 5점">★★★★★</i><span>절세 상담</span></div><blockquote>세금 절세 관련하여 상담 요청드렸습니다. 계약전에 상담부터 제가 원하는 방향에 대해서 이해도가 높으셨고 매입이 많지 않은 업종이다 보니 효율적인 방법을 찾고 싶었는데 계약 후 꼼꼼하게 상담해주셔서 큰 도움이 되었습니다. 추후 또 문의드리겠습니다. 감사합니다~</blockquote><figcaption>강** 님</figcaption></figure>
+        <figure class="review"><div class="top"><i role="img" aria-label="별점 5점">★★★★★</i><span>환급</span></div><blockquote>지인 추천으로 기장대행 상담 문의드렸는데 응대도 너무 빠르시고 친절하셔서 좋았어요. 혼자 신고하다가 포기했는데 맡기길 잘했네요~! 생각지도 못했던 환급도 받게 해주셔서 감사합니다!! ㅎㅎ</blockquote><figcaption>부** 님</figcaption></figure>
+        <figure class="review"><div class="top"><i role="img" aria-label="별점 5점">★★★★★</i><span>첫 사업</span></div><blockquote>사업이 처음이라 아무것도 몰랐는데 너무 꼼꼼하게 잘 상담해주셨어요 심지어 저는 지금 신고 안해도 되는 사업자라 비용이 따로 발생하지 않았는데도 제가 초보 사업자란걸 아시고 앞으로 어떻게 해야되는지까지 알려주셔서 너무 너무 감사했어요! 내년 신고 기간에 꼭 다시 의뢰하고자 숨고님 저장해뒀어요! ㅎㅎ</blockquote><figcaption>박** 님</figcaption></figure>
+        <figure class="review"><div class="top"><i role="img" aria-label="별점 5점">★★★★★</i><span>환급</span></div><blockquote>일단 응대도 빠르고 진행 상황을 계속 공유해주셔서 좋고 생각보다 훨씬 자세하게 설명해주시면서 세무 방향까지 잡아주셔서 큰 도움이 된거같아요ㅎㅎ 제가 놓친 부분까지 꼼꼼하게 챙겨주셔서 환급도 받으니 믿고 맡기기 최고입니다!!!</blockquote><figcaption>S** 님</figcaption></figure>
+        <figure class="review"><div class="top"><i role="img" aria-label="별점 5점">★★★★★</i><span>신고대행</span></div><blockquote>정말 급하게 해결해야할 상황 이었는데 , 아주 신속하고 빠르게 대응해주신 덕분에, 날짜 기간에 맞춰 잘 처리 할 수 있었네요. 일반인이 잘 모르는 부분도 알기 쉽게 설명 해주시고 , 어떻게 되어가는지 진행 과정도 그 때마다 바로 알려주셔서 해결이 어려운 부분도 정말 잘 마무리했습니다. 앞으로도 잘 부탁 드릴게요. 감사합니다.</blockquote><figcaption>태** 님</figcaption></figure>
+        <figure class="review"><div class="top"><i role="img" aria-label="별점 5점">★★★★★</i></div><blockquote>해외에있어서 한국에가기 어려웠는데 너무 친절하고 빠르게 잘 처리해주셨어요. 상담도 잘 해주시구요 :)</blockquote><figcaption>전** 님</figcaption></figure>
+        <figure class="review"><div class="top"><i role="img" aria-label="별점 5점">★★★★★</i></div><blockquote>진작에 맡길껄 그랬네요 ㅠㅠ 혼자서는 머리 터질꺼 같았는데 설명도 잘해주시고 감사드립니다! 이제 무조건 여기로</blockquote><figcaption>굳** 님</figcaption></figure>
+        <figure class="review"><div class="top"><i role="img" aria-label="별점 5점">★★★★★</i></div><blockquote>상담받기 전에는 뭐부터 준비해야 할지 막막했는데 상황에 맞춰 하나씩 설명해주셔서 어렵지 않게 이해할 수 있었습니다. 궁금한 점도 편하게 물어볼 수 있었고 처리도 깔끔해서 다음 세무 업무가 생기면 다시 맡기려고 합니다.</blockquote><figcaption>권** 님</figcaption></figure>
+        <figure class="review"><div class="top"><i role="img" aria-label="별점 5점">★★★★★</i></div><blockquote>궁금했던 세무 문제의 맥을 딱 짚어 정확하고 친절하게 풀어주셔서 막막했던 마음이 금세 편해졌습니다!! 단순 질문 답변을 넘어 내 일처럼 상황을 파악하고 맞춤형 대안까지 짚어주시는 모습에 신뢰가 크게 갔어요~ 앞으로 세무 관련 일은 망설이지 않고 무조건 더온 세무회계 이준원 세무사님께 계속 맡기려 합니다!</blockquote><figcaption>최** 님</figcaption></figure>
+        <figure class="review"><div class="top"><i role="img" aria-label="별점 5점">★★★★★</i></div><blockquote>혼자서는 놓친부분이 많았지만 생각지도 못하게 잘 해결해주셔서 감사했습니다!</blockquote><figcaption>김** 님</figcaption></figure>
+        <figure class="review"><div class="top"><i role="img" aria-label="별점 5점">★★★★★</i></div><blockquote>간단한 문의만 드렸는데도 친절하게 자세히 설명해주셨습니다. 세무상담도 해주셨어요. 다른곳에 맡겼다가 연락이 잘 안되는 경우가 많았는데 세무사님은 피드백도 빠르셔서 너무 좋았어요</blockquote><figcaption>유** 님</figcaption></figure>
+        <figure class="review"><div class="top"><i role="img" aria-label="별점 5점">★★★★★</i></div><blockquote>더온 세무회계 이준원 세무사님께 상담받았는데 정말 만족스러웠습니다! 복잡하고 아리송했던 세금 문제를 눈높이에 맞춰 친절하고 알기 쉽게 설명해 주셨어요. 제 상황에 딱 맞는 세심한 조언 덕분에 큰 도움과 확신을 얻었습니다. 전문성과 친절함을 모두 갖추신 분이라 앞으로 세무 문제는 무조건 세무사님께 맡기려고 합니다. 강력 추천합니다!</blockquote><figcaption>최** 님</figcaption></figure>
+        <figure class="review"><div class="top"><i role="img" aria-label="별점 5점">★★★★★</i></div><blockquote>숨고에서 알아보다가 더온 세무회계 이준원 세무사님께 상담을 받았는데, 제 현재 상황에 딱 맞춰서 차근차근 보기 쉽게 설명해 주셔서 답답했던 부분들이 깔끔하게 풀렸습니다. 질문 하나하나 성심껏 답변해 주시는 모습에서 전문성이 느껴져서 앞으로 세무 관련 업무는 세무사님께 믿고 맡기려고 합니다.</blockquote><figcaption>최** 님</figcaption></figure>
+        <figure class="review"><div class="top"><i role="img" aria-label="별점 5점">★★★★★</i></div><blockquote>사업은 처음이라 두려움이 컸는데 문의드린 부분 관련해서 설명도 엄청 자세히 해주시고, 응대 속도도 너무 빨라서 더 믿음이 갔습니다!</blockquote><figcaption>뜌** 님</figcaption></figure>
+        <figure class="review"><div class="top"><i role="img" aria-label="별점 5점">★★★★★</i></div><blockquote>현재 업종과 관련해 궁금한 점이 있어 상담을 받았는데, 제 상황에 맞게 친절하고 이해하기 쉽게 설명해주셔서 많은 도움이 됐어요!ㅎㅎ부담 없이 편하게 상담받을 수 있어서 신뢰가 가는 곳이라는 생각이 들었어요~ 너무 감사합니다😊</blockquote><figcaption>찰** 님</figcaption></figure>
+        <figure class="review"><div class="top"><i role="img" aria-label="별점 5점">★★★★★</i></div><blockquote>처음 사업하면서 헷갈리는 부분이 많더라고요 주변에 조언도 구해보고 알아보다가 고심 끝에 선택했는데 넘 친절하시고 세세하게 알려주셔서 좋았어요. 필요한 것만 콕 집어 알려주셔서 부담 없이 정리할 수 있었네요 감사합니다 ㅎㅎ</blockquote><figcaption>브** 님</figcaption></figure>
+        <figure class="review"><div class="top"><i role="img" aria-label="별점 5점">★★★★★</i></div><blockquote>급하게 연락드렸는데 빠르고 꼼꼼하게 잘해주셔서 감사합니다 이해하기쉽게 설명해주셔서 좋아요</blockquote><figcaption>이** 님</figcaption></figure>
+        <figure class="review"><div class="top"><i role="img" aria-label="별점 5점">★★★★★</i></div><blockquote>처음엔 간단한 문의만 드렸는데 상황에 맞게 하나하나 자세히 설명해주셔서 큰 도움이 됐어요. 응대도 빠르고 이해하기 쉽게 안내해주셔서 믿고 맡길 수 있겠다는 생각이 들었습니다.</blockquote><figcaption>이** 님</figcaption></figure>
+        <figure class="review"><div class="top"><i role="img" aria-label="별점 5점">★★★★★</i></div><blockquote>제가 처음이라 모르는것도 많았는데 필요한것만 콕 집어주시고 설명해주셔서 많은 도움이 됐습니다</blockquote><figcaption>이** 님</figcaption></figure>
+        <figure class="review"><div class="top"><i role="img" aria-label="별점 5점">★★★★★</i></div><blockquote>사업 초보라 세금 관련해서 막막한 부분이 많았는데 상담받고 나서 방향이 확실히 정리됐어요. 어려운 용어도 쉽게 설명해주셔서 이해하기 편했고, 궁금한 점도 하나하나 친절하게 답변해주셨습니다. 덕분에 혼자 고민하던 부분을 빠르게 해결할 수 있었네요.</blockquote><figcaption>김** 님</figcaption></figure>
+        <figure class="review"><div class="top"><i role="img" aria-label="별점 5점">★★★★★</i></div><blockquote>여러군데 알아보고 왔는데 여기가 젤 친절하게 알려주셨어요! 잘 해결되서 좋았습니당</blockquote><figcaption>궁** 님</figcaption></figure>
+        <figure class="review"><div class="top"><i role="img" aria-label="별점 5점">★★★★★</i></div><blockquote>친절하게 잘 처리해주셨음</blockquote><figcaption>조** 님</figcaption></figure>
+        <figure class="review"><div class="top"><i role="img" aria-label="별점 5점">★★★★★</i></div><blockquote>종소세 신고로 부탁드렸고, 자세한 상담과 알맞은 절세 및 환급 안내를 제대로 도와주셨습니다. 많이 이용할 생각입니다! 감사합니다.</blockquote><figcaption>강** 님</figcaption></figure>
+        <figure class="review"><div class="top"><i role="img" aria-label="별점 5점">★★★★★</i></div><blockquote>처음 상담받았는데 제가 전혀 몰랐던 부분까지 하나하나 자세하게 설명해주셔서 정말 큰 도움이 됐어요 복잡하게 느껴졌던 세무 관련 내용도 이해하기 쉽게 풀어주셔서 부담이 확 줄었습니다. 질문할 때마다 친절하게 응대해주셔서 신뢰가 갔고, 끝까지 꼼꼼하게 챙겨주시는 모습이 인상적이었어요 앞으로는 믿고 맡길 수 있는 세무사님을 만난 것 같아 든든합니다.</blockquote><figcaption>손** 님</figcaption></figure>
+        <figure class="review"><div class="top"><i role="img" aria-label="별점 5점">★★★★★</i></div><blockquote>처음부터 끝까지 피드백이 정말 빠르시고 꼼꼼하게 챙겨주시는 모습에 신뢰가 생겨서 기분 좋게 마무리했습니다.</blockquote><figcaption>신** 님</figcaption></figure>
+        <figure class="review"><div class="top"><i role="img" aria-label="별점 5점">★★★★★</i></div><blockquote>상담 전과 후가 확실히 차이가 납니다 일처리가 훨씬 수월해졌으며 복잡하게 느껴지던 세무관련 핵심사항들을 딱딱 짚어 설명해주시니 엄청 편해요 ㅎㅎ 진행사항도 공유 잘 해주시고 맘이 엄청 믿음직스러워요 세무관련해서 꾸준히 한번 맡겨보려구요</blockquote><figcaption>리** 님</figcaption></figure>
+        <figure class="review"><div class="top"><i role="img" aria-label="별점 5점">★★★★★</i></div><blockquote>요번에 처음으로 개인사업 시작하면서 세무 관련해서 궁금한 점이 많았는데 꼼꼼하고 세심하게 상담해주셔서 좋았어요!세무사님 덕분에 고민이 줄었어요!!</blockquote><figcaption>로** 님</figcaption></figure>
+        <figure class="review"><div class="top"><i role="img" aria-label="별점 5점">★★★★★</i></div><blockquote>급하게 처리해야 하는 상황이었는데 빠르게 대응해주셔서 정말 감사했습니다! 시간이 촉박했는데도 꼼꼼하게 챙겨주셔서 무사히 마무리할 수 있었어요~~ 책임감 있는 응대가 인상적이었습니다!</blockquote><figcaption>ㄸ** 님</figcaption></figure>
+        <figure class="review"><div class="top"><i role="img" aria-label="별점 5점">★★★★★</i></div><blockquote>간단하게 문의만 드리려고 했는데 설명을 되게 자세하게 해주셔서 도움이 많이 됐어요. 복잡했던 부분도 쉽게 이해돼서 좋았습니다.</blockquote><figcaption>진** 님</figcaption></figure>
+        <figure class="review"><div class="top"><i role="img" aria-label="별점 5점">★★★★★</i></div><blockquote>서류 챙기는 게 제일 막막했는데 체크리스트부터 하나하나 꼼꼼하게 봐주셔서 정말 수월했습니다ㅎㅎ 덕분에 번거로운 세무 업무 신경 안 쓰고 제 사업에만 집중할 수 있게 되어 정말 든든하네요!^^</blockquote><figcaption>찌** 님</figcaption></figure>
+        <figure class="review"><div class="top"><i role="img" aria-label="별점 5점">★★★★★</i></div><blockquote>매번 기장 맡기고 계약하면 연락 잘 안되고 머든 안된다고만 해서 답답한것들 있어서 여기도 일단 문의만 한번 해보려고 했던건데 여기 세무사님은 상담과정도 친절하고 전문적이고 계약하고나서도 다른곳과 다르네요~~ 빠르게 잘진행 해주셔서 감사해요!!</blockquote><figcaption>김** 님</figcaption></figure>
+        <figure class="review"><div class="top"><i role="img" aria-label="별점 5점">★★★★★</i></div><blockquote>기장 맡기면 연락도 없고 난감했어요! 그런데 여기 세무사님은 정성껏 해주셧어요! 꾸준히 소통해 주셔서 믿고 맡길 수 있어요!</blockquote><figcaption>서** 님</figcaption></figure>
+        <figure class="review"><div class="top"><i role="img" aria-label="별점 5점">★★★★★</i></div><blockquote>도저히 세무서 방문할 시간이 안났는데 집에서 숨고로 이렇게 여러 견적받아보고 이용할수있어서 너무 활용도 높고 좋았습니다 다른곳들 상담도 받아봤는데 이곳이 제일 설명도 이해하기쉽고 자세하게 해주시고 밤낮없이 응대도 빠르게해주셔서 좋았어요!! 말씀해주신대로 신고하니 진행이 척척빠르게 되서 일들을 빠르게 진행할수있어 스트레스도 줄고 넘 만족했어요ㅎㅎ이제 세무관련해선 이준원 세무사님만 애용해야겠어요ㅎㅎ</blockquote><figcaption>홍** 님</figcaption></figure>
+        <figure class="review"><div class="top"><i role="img" aria-label="별점 5점">★★★★★</i></div><blockquote>혼자 해보려다 어려워서 의뢰를 드렸는데 너무 꼼꼼하고 친절하게 설명해주셔서 고맙습니다. 피드백도 바로 바로 해 주시고 진행 상황 전달도 빨라서 안심하며 진행했습니다!</blockquote><figcaption>이** 님</figcaption></figure>
+        <figure class="review"><div class="top"><i role="img" aria-label="별점 5점">★★★★★</i></div><blockquote>세무 관련해서는 어렵고 모르는것이 많아 막막했는데 세무사님 만나고 숨통이 트였어요 상담도 잘해주시고 설명도 자세해서 믿고 맡길수 있었네요</blockquote><figcaption>하** 님</figcaption></figure>
+        <figure class="review"><div class="top"><i role="img" aria-label="별점 5점">★★★★★</i></div><blockquote>생각보다 자세히 설명해주셔서 너무 좋았어요. 진짜 대박~~ 제가 이해가 안되서 여러번 물어봤는데도 알기 쉽게 설명해주셔서 감사했습니다.</blockquote><figcaption>김** 님</figcaption></figure>
+        <figure class="review"><div class="top"><i role="img" aria-label="별점 5점">★★★★★</i></div><blockquote>혼자 신고하다가 어려워서 맡기게 됐는데 정말 잘한 선택이었어요. 이해하기 쉽게 설명해주시고 진행 과정도 바로바로 알려주셔서 편하게 맡길 수 있었습니다. 여러 곳 비교해봤는데 응대 속도나 설명 방식이 확실히 다르더라고요. 말씀해주신 절세 방향도 실질적으로 도움이 돼서 전체적으로 만족스러운 상담이었습니다.</blockquote><figcaption>정** 님</figcaption></figure>
+        <figure class="review"><div class="top"><i role="img" aria-label="별점 5점">★★★★★</i></div><blockquote>세무상담을 했는데 예상보다 더 자세하고 친절하게 설명해주셔서 정말 감사했어요! 문제의 방향까지 잘 잡아주시고 확실한 답을 얻을 수 있었어요💯 덕분에 많은 도움이 됐습니다👍</blockquote><figcaption>민** 님</figcaption></figure>
+        <figure class="review"><div class="top"><i role="img" aria-label="별점 5점">★★★★★</i><span>신고대행</span></div><blockquote>혼자 세금 신고해 보려다가 포기하고 기장 맡겼는데, 진작 할 걸 그랬어요. 어려운 세무 용어도 이해하기 쉽게 풀어서 설명해 주시고, 진행 상황을 바로바로 공유해 주시니까 진행 과정 내내 마음이 놓였습니다. 덕분에 세무 걱정 덜고 편하게 하고 있습니다.</blockquote><figcaption>토** 님</figcaption></figure>
+        <figure class="review"><div class="top"><i role="img" aria-label="별점 5점">★★★★★</i><span>상담</span></div><blockquote>사업이 처음이라 세무회계 관련해서 궁금한 점이 있어 문의드렸는데 생각보다 훨씬 자세하게 설명해주셔서 도움이 많이 됐습니다. 복잡하게 느껴졌던 세무 부분도 이해하기 쉽게 알려주시고 상황에 맞는 방향까지 안내해주셔서 신뢰가 갔어요. 응대도 빠르고 친절해서 편하게 상담받을 수 있었고 앞으로 세무회계 관련 업무는 여기서 계속 맡기고 싶다는 생각이 들었습니다. 😊</blockquote><figcaption>가** 님</figcaption></figure>
+        <figure class="review"><div class="top"><i role="img" aria-label="별점 5점">★★★★★</i><span>조세 불복</span></div><blockquote>제상황이 어떤지 잘 이해하시고 명확한 결정을 내려주셨요 덕분에 시간 많이 아꼈습니다.돈이 아깝지 않아요!</blockquote><figcaption>김** 님</figcaption></figure>
+        <figure class="review"><div class="top"><i role="img" aria-label="별점 5점">★★★★★</i><span>상담</span></div><blockquote>복잡한 세무문제로 의뢰했습니다! 친절한 안내와 세심하신 진행으로 문제가 잘 해결되어 정말 만족하고 있어요! 처음 사업하면서 세무가 너무 어려워 걱정했는데 필요한 부분만 정확히 짚어줘서 정말 도움이 됐습니다! 덕분에 더 이상 세무 때문에 스트레스 받을 일 없을 것 같아요!</blockquote><figcaption>이** 님</figcaption></figure>
+        <figure class="review"><div class="top"><i role="img" aria-label="별점 5점">★★★★★</i><span>상담</span></div><blockquote>세무문제로 어떻할지 고민하다가 알게되었어요! 처음부터 마지막까지 친절하게 설명해주셔서 감사합니다! 이제는 세무 걱정 없이 안심하고 일할 수 있을 것 같아요👍</blockquote><figcaption>최** 님</figcaption></figure>
+        <figure class="review"><div class="top"><i role="img" aria-label="별점 5점">★★★★★</i><span>신고대행</span></div><blockquote>세무 쪽은 잘 몰라서 걱정했는데 필요한 부분만 콕 집어서 안내해주셔서 수월하게 진행했어요!괜히 혼자 고민한 것 같아요ㅎㅎㅎ응대도 빠르고 깔끔해서 다음에도 이용할 생각이에요!!</blockquote><figcaption>버** 님</figcaption></figure>
+        <figure class="review"><div class="top"><i role="img" aria-label="별점 5점">★★★★★</i><span>신고대행</span></div><blockquote>문의한번 해보자 하는 마음이였지만 열심히 잘 성명 해주셔서 감사했습니다! 덕분에 해결 잘 해서 좋아요</blockquote><figcaption>지** 님</figcaption></figure>
+        <figure class="review"><div class="top"><i role="img" aria-label="별점 5점">★★★★★</i><span>신고대행</span></div><blockquote>가벼운 문의만 드리려 했는데 생각보다 자세히 설명해주시고 세무상담처럼 방향까지 잡아주셔서 놀랐습니다. 빠르게 원했는데 바로 상담도 해주시고,해결해주셔서~~~너무 감사합니다 주변분들께 추천해야겟어요~:)</blockquote><figcaption>임** 님</figcaption></figure>
+        <figure class="review"><div class="top"><i role="img" aria-label="별점 5점">★★★★★</i><span>신고대행</span></div><blockquote>매 번기장을 맡기고 계약만 하면 연락은 잘 안 되고, 모든게 안 된다고만 하니 참 답답했습니다. 근데 여기 세무사님은 계약하고 지금까지 정말 다르네요. 감사해요!!</blockquote><figcaption>쭌** 님</figcaption></figure>
+        <figure class="review"><div class="top"><i role="img" aria-label="별점 5점">★★★★★</i><span>상담</span></div><blockquote>세금관련은 아예 무지하기도 하고 금액도 천차만별이라 고민이 많았는데, 상담도 친절히 잘해주시고, 가격도 합리적이라 만족합니다. 감사합니다 ~</blockquote><figcaption>김** 님</figcaption></figure>
+        <figure class="review"><div class="top"><i role="img" aria-label="별점 5점">★★★★★</i><span>상담</span></div><blockquote>만족할 상담이었습니다!!</blockquote><figcaption>한** 님</figcaption></figure>
+        <figure class="review"><div class="top"><i role="img" aria-label="별점 5점">★★★★★</i><span>신고대행</span></div><blockquote>놓치기 쉬운 절세..!!!까지 확인해 주셔서 큰 도움이 됐어요ㅠㅜ 글구 매번 서류정리가 복잡해서 하기 너무 힘들었는데 잘해주시고 신고까지 빠르게 해주셔서 대만족임다ㅋㅋ</blockquote><figcaption>독** 님</figcaption></figure>
+        <figure class="review"><div class="top"><i role="img" aria-label="별점 5점">★★★★★</i><span>상담</span></div><blockquote>제가 사업자내는건 처음이라.. 지인중에도 전문가가없고, 혼자 알아보려다가 제대로 해야될 것 같아 문의드렸는데, 잘 도와주셨고 저같은 초보도 이해하기 쉽게 설명해주셔서 감사합니다.</blockquote><figcaption>킴** 님</figcaption></figure>
+        <figure class="review"><div class="top"><i role="img" aria-label="별점 5점">★★★★★</i><span>신고대행</span></div><blockquote>처음 사업체 내고 혼자 해보며 어려움이 많았는데 의뢰드리길 잘한거 같아요. 친절하고 자세히 설명해주시고 제가 세무방향에 대해 전반적으로 잘 잡아주셔서 넘 좋았어요. 다시한번 감사드려요</blockquote><figcaption>이** 님</figcaption></figure>
+        <figure class="review"><div class="top"><i role="img" aria-label="별점 5점">★★★★★</i><span>상담</span></div><blockquote>장부 정리랑 신고까지 신경 쓸 게 많았는데 기장대행 맡기고 나니 마음이 한결 편해졌어요^^ 자료 정리도 꼼꼼하게 해주고, 세무 관련해서 궁금한 점 있으면 바로바로 설명해줘서 너무 좋아요!</blockquote><figcaption>서** 님</figcaption></figure>
+        <figure class="review"><div class="top"><i role="img" aria-label="별점 5점">★★★★★</i><span>상담</span></div><blockquote>개인사업자라 세무 쪽이 늘 고민이었는데, 이번 상담은 정말 도움 많이 됐어요. 어려운 용어로만 설명하는 게 아니라 제 상황에 맞게 하나하나 풀어서 설명해주셔서 이해가 잘 됐고, 막연했던 세금 걱정이 많이 줄었습니다. 괜히 불안해서 이것저것 질문도 많이 했는데도 전혀 귀찮은 기색 없이 꼼꼼하게 답해주셔서 신뢰가 갔어요. 당장 어떻게 정리해야 하는지, 앞으로는 뭘 조심하면 되는지도 명확하게 짚어주셔서 방향이 잡힌 느낌입니다. 개인사업자 세무 때문에 고민 중이신 분들이라면 한 번 상담 받아보셔도 후회 없을 것 같아요. 저처럼 혼자 끙끙 앓지 말고 일찍 상담할 걸 그랬다는 생각이 들었습니다.</blockquote><figcaption>b** 님</figcaption></figure>
+        <figure class="review"><div class="top"><i role="img" aria-label="별점 5점">★★★★★</i><span>상담</span></div><blockquote>혼자서 인터넷 찾아보면서 막연한 느낌으로 불안해 했는데, 세무사님께서 상황을 객관적이고 현실적으로 진단하셔서 미래 설계하는 데 큰 도움이 되었습니다. 다른 분들에게도 추천 드립니다!</blockquote><figcaption>분** 님</figcaption></figure>
+        <figure class="review"><div class="top"><i role="img" aria-label="별점 5점">★★★★★</i></div><blockquote>채팅으로 진행하였음. 충분한 설명</blockquote><figcaption>김** 님</figcaption></figure>
+        <figure class="review"><div class="top"><i role="img" aria-label="별점 5점">★★★★★</i><span>상담</span></div><blockquote>빠르고 정확하게 제 상황을 파악해주셨고, 친절하고 상세하게 설명해주셨어요. 필요한 일 있으면 앞으로 또 상담 받을게요 감사해요🙂</blockquote><figcaption>고** 님</figcaption></figure>
+        <figure class="review"><div class="top"><i role="img" aria-label="별점 5점">★★★★★</i><span>기장대행</span></div><blockquote>늦은시간까지 답변주셔서 감사했습니다 사업자는 점점 많아지고 고민이 컸는데요.. 점점 자산은 늘어가고 관리를 도와줄 사람을 찾을지 그마저도 혼자 해나갈지 고민하신다면 상담 적극 추천합니다 기장수수료를 떠나서 절세를 위해 해야할것들까지 짚어주셔서 큰 도움이 됐습니다 현실적인 이야기와 세세한 상담내용 정말 감사합니다 편한 밤 되세요</blockquote><figcaption>강** 님</figcaption></figure>
+        <figure class="review"><div class="top"><i role="img" aria-label="별점 5점">★★★★★</i><span>상담</span></div><blockquote>사업은 처음이라서 어려운게 많았는데 잘 알려주셨어요. 다른 곳은 매 번기장을 맡기고 계약하면 연락이 안되는데 여기 세무사님은 다르네요.</blockquote><figcaption>예** 님</figcaption></figure>
+        <figure class="review"><div class="top"><i role="img" aria-label="별점 5점">★★★★★</i><span>기장대행</span></div><blockquote>처음 사업하면서 헷갈리는 부분이 많았는데, 알아듣기 쉽게 잘 알려주셔서 잘 처리할수있었네요! 전반적인 세무흐름도 알려주셔서 도움됐네요^^</blockquote><figcaption>박** 님</figcaption></figure>
+        <figure class="review"><div class="top"><i role="img" aria-label="별점 5점">★★★★★</i><span>상담</span></div><blockquote>첫 사업이라 모르는부분들이 많아서 문의드렸는데 이해하기 쉽게 콕콕 잘 설명해주셔서 넘 좋았어여 많은도움됐습니다 감사해요👍🏻</blockquote><figcaption>김** 님</figcaption></figure>
+        <figure class="review"><div class="top"><i role="img" aria-label="별점 5점">★★★★★</i><span>상담</span></div><blockquote>처음엔 간단히 확인만 받으려고 연락드렸는데, 제 상황을 하나하나 들어보시고 놓치기 쉬운 부분까지 짚어주셔서 많이 도움 됐어요. 어렵게 느껴졌던 세무 쪽이 정리가 되니까 마음도 한결 편해졌고요. 형식적인 상담이 아니라 진짜 제 입장에서 같이 고민해주신다는 느낌이 들어서 신뢰가 갔습니다.</blockquote><figcaption>장** 님</figcaption></figure>
+        <figure class="review"><div class="top"><i role="img" aria-label="별점 5점">★★★★★</i><span>상담</span></div><blockquote>가볍게 문의만 드렸는데도 제 상황을 찬찬히 들어주시고, 어디서부터 어떻게 정리하면 좋을지 방향까지 잡아주셔서 정말 도움이 됐어요</blockquote><figcaption>유** 님</figcaption></figure>
+        <figure class="review"><div class="top"><i role="img" aria-label="별점 5점">★★★★★</i><span>상담</span></div><blockquote>세무상담받으려고 이곳저곳 알아보다가 상담요청드렸어요. 간단한 상담도 비용이 들다보니 고심하게 되더라고요 ㅎㅎ 세무사님이 제가 가려운 곳을 딱딱 알고 긁어주시고 자세하게 설명해주셔서 너무 큰 도움이 되었어요. 하고 있는일이 계속해서 세무상담이 필요해서 앞으로 자주 부탁드리게 될것 같아요. 감사합니다.</blockquote><figcaption>김** 님</figcaption></figure>
+        <figure class="review"><div class="top"><i role="img" aria-label="별점 5점">★★★★★</i><span>신고대행</span></div><blockquote>매번 혼자 머리싸매고 하다가 도저히 안될거같아서 문의드렸어요 ㅎㅎ 상담도 너무 친절하게 잘해주시고 필요한부분 콕집어서 설명해주시니너무 감사했어요</blockquote><figcaption>이** 님</figcaption></figure>
+        <figure class="review"><div class="top"><i role="img" aria-label="별점 5점">★★★★★</i><span>신고대행</span></div><blockquote>세무신고대행 맡기려고 알아보다 상담받았는데 잘 모르는 저 같은 사람에게도 알기쉽게 설명해주시고 친절하게 상담해주셨어요 ai로 혼자 하려했는데 확실히 전문가한테 믿고 맡기는게 낫겟다 싶더라고요. 만족스러워서 아마 계속 부탁드릴거 같아요</blockquote><figcaption>Y** 님</figcaption></figure>
+        <figure class="review"><div class="top"><i role="img" aria-label="별점 5점">★★★★★</i><span>기장대행</span></div><blockquote>기장대행 여지껏 혼자하다가 처음 맡겨본건데 설명도 이해하기 쉽게 해주시고 일처리도 너무 깔끔하게 잘 해주시네요. 맡기길 너무 잘한거 같아요 감사합니다</blockquote><figcaption>이** 님</figcaption></figure>
+        <figure class="review"><div class="top"><i role="img" aria-label="별점 5점">★★★★★</i><span>기장대행</span></div><blockquote>꼼꼼하게 알려줘서 안심됐고 덕분에 기한 안에 문제없이 처리할 수 있었어요!!!!</blockquote><figcaption>조** 님</figcaption></figure>
+        <figure class="review"><div class="top"><i role="img" aria-label="별점 5점">★★★★★</i><span>신고대행</span></div><blockquote>너무 빠르게 너무 친절하게 설명 너무 좋았습니다 가격도 넘 좋아서 좋습니다</blockquote><figcaption>안** 님</figcaption></figure>
+        <figure class="review"><div class="top"><i role="img" aria-label="별점 5점">★★★★★</i><span>신고대행</span></div><blockquote>세무 신고를 개인으로 할 수 있다고 해서 해보면서 어려움을 느끼게 되더라구요. 수수료 아낄 일이 아니였네요 상담하고 나니 왜 이제 문의했나 싶었어요. 정말 하나도  아깝지가 않았어요. 복잡한 부분도 쉽게 설명해 주시고, 모르는 부분도 친절하게 답변해 주셔서 믿음이 가게되어 진행했어요!</blockquote><figcaption>정** 님</figcaption></figure>
+        <figure class="review"><div class="top"><i role="img" aria-label="별점 5점">★★★★★</i><span>상담</span></div><blockquote>사업 초보라 세무에 대해 막연히 어렵고 복잡하게만 생각했는데 세무사님이 정말 친절하고 쉽게 설명해주셔서 큰 도움이 됬어요 단순한 신고업무를 넘어 절세 전략까지 꼼꼼하게 챙겨주시는 모습에 믿음이 팍팍 갔네요! 급하게 처리해야할 부분도 빠르게 피드백 주시고 덕분에 이제 세무걱정은덜고 본업에만 집중할수 있을거 같아 너무 만족해요!</blockquote><figcaption>겨** 님</figcaption></figure>
+        <figure class="review"><div class="top"><i role="img" aria-label="별점 5점">★★★★★</i><span>상담</span></div><blockquote>사업을 처음 시작하는거라 막막했는데 하나하나 자세히 알려주시고 필요한 부분이나 놓친 부분도 꼼꼼하게 챙겨주셔서 너무 감사했어요!</blockquote><figcaption>이** 님</figcaption></figure>
+        <figure class="review"><div class="top"><i role="img" aria-label="별점 5점">★★★★★</i><span>상담</span></div><blockquote>사업이 처음이고 .. 세무는 더 어려웠는데 조곤조곤 잘 설명해주셔서 감사합니다..! ㅠㅠ 세무사님 덕분에 수월하게 해결 했어요!!</blockquote><figcaption>새** 님</figcaption></figure>
+        <figure class="review"><div class="top"><i role="img" aria-label="별점 5점">★★★★★</i><span>신고대행</span></div><blockquote>사업은 해도해도 어려운데 제일 기본이 어렵다고 실수하기 싫어서 전문가에게 부탁드린건데 선택에 매우 만족! 체계적으로 꼼꼼하게 분석하고 관리해 주셔서 얼마나 든든한지 몰라요~ 친절하고 세심해서 더욱 믿을만 하네요!</blockquote><figcaption>워** 님</figcaption></figure>
+        <figure class="review"><div class="top"><i role="img" aria-label="별점 5점">★★★★★</i><span>상담</span></div><blockquote>사업을 처음 시작하면서 모르는 게 많았는데, 하나하나 자세히 알려주시고 필요한 부분도 꼼꼼히 챙겨주셔서 너무 좋았습니다.</blockquote><figcaption>니** 님</figcaption></figure>
+        <figure class="review"><div class="top"><i role="img" aria-label="별점 5점">★★★★★</i><span>신고대행</span></div><blockquote>처음 사업을 시작하면서 세무 부분이 막막했는데 이준원 세무사님께서 하나하나 차근차근 설명해 주셔서 큰 도움이 됐습니다. 기초적인 질문에도 친절하게 답변해 주셔서 신뢰가 갔고, 앞으로도 세무 관련해서는 안심하고 맡길 수 있겠다는 확신이 들었어요. 상담 과정이 깔끔하고 전문적이라 정말 만족스럽습니다!</blockquote><figcaption>쩡** 님</figcaption></figure>
+        <figure class="review"><div class="top"><i role="img" aria-label="별점 5점">★★★★★</i><span>상담</span></div><blockquote>세무사님께서 이익이 발생하지 않음에도 불구하고 너무 친절하게 상담해주셨어요. 추가적인 상담이 필요한 것으로 들었는데 다음 번에 꼭 직접 연락드릴게요! 감사합니다 😊</blockquote><figcaption>이** 님</figcaption></figure>
+        <figure class="review"><div class="top"><i role="img" aria-label="별점 5점">★★★★★</i><span>신고대행</span></div><blockquote>세무 신고를 직접 하다가 너무 어려워서 맡겼는데, 수수료가 안 아깝네요. 복잡한 부분도 쉽게 설명해 주시고, 모르는 부분도 친절하게 답변해 주셔서 믿음이 갑니다.</blockquote><figcaption>팡** 님</figcaption></figure>
+        <figure class="review"><div class="top"><i role="img" aria-label="별점 5점">★★★★★</i><span>기장대행</span></div><blockquote>세무쪽을 잘 몰라서 복잡한 마음으로 상담 요청드렸는데 세세하게 잘 알려주셔서 감사했습니다 제가 이해될 정도니 다른 분들도 큰 도움 되실거에요 단호하고 현실적이지만 너무 친절하게 조언주셔서 앞으로도 잘 활용할 것 같습니다 좋은 하루 보내시고 번창하세요</blockquote><figcaption>이** 님</figcaption></figure>
+        <figure class="review"><div class="top"><i role="img" aria-label="별점 5점">★★★★★</i><span>상담</span></div><blockquote>너무 꼼꼼하게 잘 봐주셔서 좋아요 모르는 부분을 많이 질문해도 친절하게 해주시네요 가격도 적당하고 추가금도 없고 좋아요</blockquote><figcaption>s** 님</figcaption></figure>
+        <figure class="review"><div class="top"><i role="img" aria-label="별점 5점">★★★★★</i><span>상담</span></div><blockquote>세무사님 정말 똑부러 지시고 친절하십니다. 경정청구를 통해서 환급까지 확실히 받을수있도록 잘 해주셨는데 만조도 정말 높아요.</blockquote><figcaption>박** 님</figcaption></figure>
+        <figure class="review"><div class="top"><i role="img" aria-label="별점 5점">★★★★★</i><span>신고대행</span></div><blockquote>세무신고하는데 매번 혼자하려니 실수도 많고 어려웠는데 이렇게 세무사님이 계시니 빠르고 깔끔하게 처리해주시고 꼼꼼하게 모르는 부분까지 설명해주셔서 좋아요.수수료도 아깝지 않고 진작에 할 걸 그랬어요!</blockquote><figcaption>차** 님</figcaption></figure>
+        <figure class="review"><div class="top"><i role="img" aria-label="별점 5점">★★★★★</i><span>신고대행</span></div><blockquote>처음엔 단순한 세금 신고만 의외드리려 했는데 상담하면서 절세팁이랑 주의점까지 꼼꼼하게 알려주셔서 놀랐습니다 정말 사업파트너같은 느낌을 받았어요 설명도 쉽게 풀어주셔서 이해하기 편했고 친절하셔서 부담없이 진행되어 만족스러웠습니다</blockquote><figcaption>김** 님</figcaption></figure>
+        <figure class="review"><div class="top"><i role="img" aria-label="별점 5점">★★★★★</i><span>상담</span></div><blockquote>머리 복잡한거 딱 질색이라서  맡겼더니 너무 친절하게 해주시니 너무 좋네요 가게 일도 너무 바쁜데 합리적인 가격에 도움을 받게되어 너무 좋아요😊 감사합니다!!!!!!</blockquote><figcaption>태** 님</figcaption></figure>
+        <figure class="review"><div class="top"><i role="img" aria-label="별점 5점">★★★★★</i><span>상담</span></div><blockquote>세무신고를 하다가 너무복잡해서 맡기게됐어요 전문가가 하는건 다를것 같아서요ㅎㅎ 어렵지않게 쉽게 풀어 설명해주셔서 이해도 금방가고 훨씬편해져서 수수료가 아깝지않네요ㅎㅎ</blockquote><figcaption>오** 님</figcaption></figure>
+        <figure class="review"><div class="top"><i role="img" aria-label="별점 5점">★★★★★</i><span>신고대행</span></div><blockquote>사업을 처음하면서 모르는게 너무 많다보니 다 복잡하고 어렵게 느껴졌는데 이해하기 쉽게 상담을 잘해주셔서 감사했습니다! 5월에도 잘부탁드려요-~</blockquote><figcaption>몽** 님</figcaption></figure>
+        <figure class="review"><div class="top"><i role="img" aria-label="별점 5점">★★★★★</i><span>상담</span></div><blockquote>너무 친절하게 상담해주셔서 좋았어요! 세무신고를 직접 하다보니 너무 어렵고 힘들기도 해서 맡겼은데 진작 맡길걸 그랬지모에요. 너무 만족해요.</blockquote><figcaption>보** 님</figcaption></figure>
+        <figure class="review"><div class="top"><i role="img" aria-label="별점 5점">★★★★★</i><span>기장대행</span></div><blockquote>제가 사업을 하고 있어서 세무 기장에 대해 정말 궁금한게 많이 있었는데 그 궁금증을 다 풀어주시고 세무 가정료도 하나도 아깝지가 않도록 꼼꼼하게 해주시니 정말 좋았어요</blockquote><figcaption>코** 님</figcaption></figure>
+        <figure class="review"><div class="top"><i role="img" aria-label="별점 5점">★★★★★</i><span>상담</span></div><blockquote>사업을 처음 시작하면서 모르는 게 많았는데 하나하나 자세히 알려 주시고 필요한 부분도 꼼꼼하게 챙겨주셔서 너무 너무 좋았어요 다음에도 또 이용할게요</blockquote><figcaption>고** 님</figcaption></figure>
+        <figure class="review"><div class="top"><i role="img" aria-label="별점 5점">★★★★★</i><span>상담</span></div><blockquote>제가 직장만 다니다가 자영업을 첨 해봐서 모르는게 많았거든요 ,  놓치는거 하나씩 다 알려주셔서 도움이 많이 되었습니다! 손해안보게끔 도와주시네요~~ 이제 모든걸 믿고 세무사님께 맡길려구요ㅎㅎㅎ  저에게 ’빛‘ 같은 존재!!! 감사합니다</blockquote><figcaption>통** 님</figcaption></figure>
+        <figure class="review"><div class="top"><i role="img" aria-label="별점 5점">★★★★★</i><span>상담</span></div><blockquote>샵 오픈 준비중이라 궁금한 부분들이 많았고, 첫 오픈이라 세금 관련해서 굉장히 무지했는데 친절히 설명 잘 해주시고 무엇보다 제가 이해 할 수 있게 쉽게 설명을 해주셨어요! 감사합니다</blockquote><figcaption>권** 님</figcaption></figure>
+        <figure class="review"><div class="top"><i role="img" aria-label="별점 5점">★★★★★</i><span>상담</span></div><blockquote>사업 시작하려다보니 이거저거 신경쓸게 참 많았는데 자세하게 꼼꼼하게 알려주셔서 도움이 많이되었어요 🙂🙂 추후 필요한일 생기면 또 연락드리겠습니다</blockquote><figcaption>승** 님</figcaption></figure>
+        <figure class="review"><div class="top"><i role="img" aria-label="별점 5점">★★★★★</i><span>상담</span></div><blockquote>셀프로 세무신고 하다가 한계가 있는것같아서 맡겼는데 진작 맡길걸 그랬네요~모르는 부분도 상세히 알려주시고 넘 친절하셔요 ㅎㅎ! 정확하게 처리 잘해주셔서 감사드립니다.</blockquote><figcaption>원** 님</figcaption></figure>
+        <figure class="review"><div class="top"><i role="img" aria-label="별점 5점">★★★★★</i><span>상담</span></div><blockquote>처음 사업을 시작해서 모르는 게 많았는데, 세무사님이 하나하나 친절하게 설명해 주시고 필요한 부분도 꼼꼼하게 챙겨주셨어요. 덕분에 불안했던 마음이 한결 가벼워졌습니다. 감사합니다!</blockquote><figcaption>한** 님</figcaption></figure>
+        <figure class="review"><div class="top"><i role="img" aria-label="별점 5점">★★★★★</i><span>상담</span></div><blockquote>사업하면서 세무가 가장 걱정이었는데, 정말 친절하게 상담해 주시고 하나하나 꼼꼼하게 챙겨주셔서 너무 만족합니다. 기장부터 신고까지 체계적으로 관리해 주셔서 신경 쓸 일이 줄었고, 절세 전략까지 조언해 주셔서 큰 도움이 됐어요. 특히 빠른 피드백과 정확한 업무 처리 덕분에 믿음이 갑니다. 복잡한 세금 문제도 쉽게 설명해 주셔서 이해하기 편했고, 환급 가능한 부분도 놓치지 않고 챙겨주셔서 감사해요. 믿고 맡길 수 있는 세무사님입니다!</blockquote><figcaption>어** 님</figcaption></figure>
+        <figure class="review"><div class="top"><i role="img" aria-label="별점 5점">★★★★★</i><span>신고대행</span></div><blockquote>세무 신고를 직접 하다가 진짜 너무 힘들고 어렵고 ㅠㅠ 장사에 집중할 수가 없어서 맡겼는데 진짜 대만족입니다!! 수수료 정말 하나도 안 아깝고요 경험도 많으시고 응대 빠르셔서 넘 좋아요 친절하십니다^^</blockquote><figcaption>김** 님</figcaption></figure>
+        <figure class="review"><div class="top"><i role="img" aria-label="별점 5점">★★★★★</i></div><blockquote>오 소액으로 세무상담 받을 수 있는지 몰랐어요!! 무조건 거액으로 계약을 해야만하는줄  알았는데 궁금한거나 고민이었던거 속시원히 해결되었어요^^ 앞으로도 계속 세무사님이랑 진행할까해요 감사합니당</blockquote><figcaption>권** 님</figcaption></figure>
+        <figure class="review"><div class="top"><i role="img" aria-label="별점 5점">★★★★★</i><span>신고대행</span></div><blockquote>친절하게 상담해주십니다</blockquote><figcaption>김** 님</figcaption></figure>
+        <figure class="review"><div class="top"><i role="img" aria-label="별점 5점">★★★★★</i><span>기장대행</span></div><blockquote>세무 관련해서 어려움이 있었는데 자세하게 상담해주시고 도움 많이 됐습니다!! 앞으로도 잘 부탁드립니다👍</blockquote><figcaption>블** 님</figcaption></figure>
+        <figure class="review"><div class="top"><i role="img" aria-label="별점 5점">★★★★★</i><span>상담</span></div><blockquote>자세히 답변해 주셔서 너무 좋았습니다.. 며칠 생각해보고 진행할 때 연락드리겠습니다.</blockquote><figcaption>박** 님</figcaption></figure>
+        <figure class="review"><div class="top"><i role="img" aria-label="별점 5점">★★★★★</i></div><blockquote>모르는 부분이 많았는데 정말 친절하고 자세하게 설명해주셨습니다ㅠㅠㅠ 감사합니다!!!</blockquote><figcaption>김** 님</figcaption></figure>
+        <figure class="review"><div class="top"><i role="img" aria-label="별점 5점">★★★★★</i><span>상담</span></div><blockquote>고민하던 점을 쉽게 풀어 잘 상담해주셔서 감사합니다.</blockquote><figcaption>표** 님</figcaption></figure>
+        <figure class="review"><div class="top"><i role="img" aria-label="별점 5점">★★★★★</i><span>신고대행</span></div><blockquote>사업장 이전문제로 폐업한상태라 정신이없었는데 그와중에 복잡하지않게 빠르게 잘해결해주셔서 너무감사드립니다!! 너무만족스러워요!!</blockquote><figcaption>리** 님</figcaption></figure>
+        <figure class="review"><div class="top"><i role="img" aria-label="별점 5점">★★★★★</i><span>신고대행</span></div><blockquote>제가 세무에 관해 아무것도 모르는 상태로 이것저것 질문드렸는데 친절하게 답변주시고 상담해주셔서 정말 감사했습니다!!</blockquote><figcaption>S** 님</figcaption></figure>
+        <figure class="review"><div class="top"><i role="img" aria-label="별점 5점">★★★★★</i><span>기장대행</span></div><blockquote>세무신고 생초보인 제가 우왕좌왕하면 아무도 모르는데도 친절하고 상세하고 안내해 주시고 통화음에서 느껴지는 친절함이 감사했어요 기일 빠듯하게 진행했는데도 꼼꼼하게 체크해 주시고 편히 대해주셔서 너무 좋았습니다 덕분에 사전신고 잘 했습니다 고생하셨어요 ㅡ 다음 소득신고도 당연히 세무사님께 의뢰할 예정입니다 잘 부탁드립니다</blockquote><figcaption>조** 님</figcaption></figure>
+        <figure class="review"><div class="top"><i role="img" aria-label="별점 5점">★★★★★</i><span>신고대행</span></div><blockquote>복잡한 부분을 쉽게 안내해주십니다</blockquote><figcaption>김** 님</figcaption></figure>
+        <figure class="review"><div class="top"><i role="img" aria-label="별점 5점">★★★★★</i><span>상담</span></div><blockquote>처음 세무를 맡겨보는데, 정말 빠르게 진행해주시고 밤이나 주말이나 연락 언제나 받아주시는 👍🏻 걱정됐던 부분도 잘 설명해주셔서 너무 좋았어요! 또 세무 맡길것 생기면 연락드리려구요!!</blockquote><figcaption>김** 님</figcaption></figure>
+        <figure class="review"><div class="top"><i role="img" aria-label="별점 5점">★★★★★</i><span>신고대행</span></div><blockquote>신생 업체라 모르는 것도 궁금한 것도 많았는데 친절하게 피드백 해주셔서 감사합니다! 빠르게 일 처리 해주시고 믿고 계속 맡길 수 있는 세무사님 만난 것 같아서 매우 만족합니다 앞으로도 잘 부탁 드려요 ❤️</blockquote><figcaption>❤** 님</figcaption></figure>
+        <figure class="review"><div class="top"><i role="img" aria-label="별점 5점">★★★★★</i><span>신고대행</span></div><blockquote>늦은시간임에도 친절하게 상담해 주셔서 좋았습니다.^^</blockquote><figcaption>김** 님</figcaption></figure>
+        <figure class="review"><div class="top"><i role="img" aria-label="별점 5점">★★★★★</i><span>기장대행</span></div><blockquote>저는 초보 사업가에 세무의 세자도 모르는 정말 무의 상태였는데 세무시님께서 친절하고 꼼꼼하게 알려 주시고 도와 주셨습니다 숨고 덕분에 좋은 세무사님을 만난 것 같아요 내돈내산 찐후기에요 추천합니다~! :)</blockquote><figcaption>백** 님</figcaption></figure>
+        <figure class="review"><div class="top"><i role="img" aria-label="별점 5점">★★★★★</i><span>신고대행</span></div><blockquote>빠르고 친절한 응대를 바탕으로 정확한 서비스를 제공해주십니다. 정말 감사하고 또 좋은 기회로 만나뵙겠습니다</blockquote><figcaption>이** 님</figcaption></figure>
+        <figure class="review"><div class="top"><i role="img" aria-label="별점 5점">★★★★★</i><span>상담</span></div><blockquote>친절하신 세무사님 스마트하게 상담 해주셨어요 감사합미다!!!</blockquote><figcaption>이** 님</figcaption></figure>
+        <figure class="review"><div class="top"><i role="img" aria-label="별점 5점">★★★★★</i><span>신고대행</span></div><blockquote>감사합니다. 덕분에 걱정되었던 세금문제가 속시원히 잘 해결되었어요. 강추강추!!</blockquote><figcaption>장** 님</figcaption></figure>
+        <figure class="review"><div class="top"><i role="img" aria-label="별점 5점">★★★★★</i><span>신고대행</span></div><blockquote>2024년 한 일들 중에 가장 잘한일입니다 너무 친절하게 봐주시고 결과도 너무 좋아서 너무 행복하네요 앞으로 쭉 믿고 맡길수 있을거 같습니다 지인에게도 바로 소개했습니다 정말 너무 만족스러워요!! 감사합니다</blockquote><figcaption>포** 님</figcaption></figure>
+        <figure class="review"><div class="top"><i role="img" aria-label="별점 5점">★★★★★</i><span>신고대행</span></div><blockquote>빠른 답변과 일처리 너무 만족스럽습니다 친절한 응대 또한 만족스럽구요 앞으로도 계속 의뢰할수 있는 신뢰가 갑니다!!</blockquote><figcaption>유** 님</figcaption></figure>
+        <figure class="review"><div class="top"><i role="img" aria-label="별점 5점">★★★★★</i><span>신고대행</span></div><blockquote>너무 친절하시고 알기쉽게 설명해주세요^^ 빠르게 대처방안을 알려주셔서 너무 안심이 되네요~~최고에요~^^ 앞으로도 잘부탁드립니다 ~~</blockquote><figcaption>유** 님</figcaption></figure>
+        <figure class="review"><div class="top"><i role="img" aria-label="별점 5점">★★★★★</i><span>신고대행</span></div><blockquote>혼자 하기 어려웟던부분을 친절하게 상담해주셧고 빠르게 진행해주셧습니당! 감사합니다!!</blockquote><figcaption>백** 님</figcaption></figure>
+        <figure class="review"><div class="top"><i role="img" aria-label="별점 5점">★★★★★</i><span>신고대행</span></div><blockquote>사업시작후 처음 하는 부가세 신고였는데 세무사님 덕분에 수월하게 했습니다. 친절하시고 꼼꼼하고 가격도 저렴해서 만족합니다 ㅎㅎ</blockquote><figcaption>이** 님</figcaption></figure>
+        <figure class="review"><div class="top"><i role="img" aria-label="별점 5점">★★★★★</i><span>상담</span></div><blockquote>제가 법쪽으로 완전 무지하기에 ㅠ 아무리 검색해도 네2버에선 맘에드는 답을 못찾앗는데 전화한방으로 해결됫습니다 감사합니당🙏🏻</blockquote><figcaption>김** 님</figcaption></figure>
+        <figure class="review"><div class="top"><i role="img" aria-label="별점 5점">★★★★★</i><span>상담</span></div><blockquote>빠르고 친절한답변 감사합니다~!</blockquote><figcaption>네** 님</figcaption></figure>
+        <figure class="review"><div class="top"><i role="img" aria-label="별점 5점">★★★★★</i><span>상담</span></div><blockquote>답답한상황에서 무료로상담해주셔서 너무감사합니다</blockquote><figcaption>김** 님</figcaption></figure>
+        <figure class="review"><div class="top"><i role="img" aria-label="별점 5점">★★★★★</i><span>상담</span></div><blockquote>엄청 친절하시고 부가적인 설명도 잘해주십니다 무엇보다 비용이 엄청 저렴하네요!!☺️</blockquote><figcaption>찬** 님</figcaption></figure>
+        <figure class="review"><div class="top"><i role="img" aria-label="별점 5점">★★★★★</i><span>신고대행</span></div><blockquote>늦은 시간임에도 불구하고 처음이라 모르는 것이 많아 이것 저것 여쭤봤는데 정말 친절하게 상담 해주셨어요^^ 감사합니다!</blockquote><figcaption>윰** 님</figcaption></figure>
+        <figure class="review"><div class="top"><i role="img" aria-label="별점 5점">★★★★★</i></div><blockquote>친절하고 자세하게 설명해주셔서 도움이 많이되었어요~~^^</blockquote><figcaption>이** 님</figcaption></figure>
+        <figure class="review"><div class="top"><i role="img" aria-label="별점 5점">★★★★★</i><span>상담</span></div><blockquote>정말 친절하게 상담해주셔서 감사합니다</blockquote><figcaption>김** 님</figcaption></figure>
+        <figure class="review"><div class="top"><i role="img" aria-label="별점 5점">★★★★★</i></div><blockquote>세금때문에 문제가 많아서 문의드렸는데 매우 자세하고 친절하게 설명해주셔서 이해가 잘됐어요! 제가 원하는 방향으로 잘 처리해주셔서 다음에도 꼭 문의드릴려고 합니다 완전 추천해요!</blockquote><figcaption>안** 님</figcaption></figure>
+        <figure class="review"><div class="top"><i role="img" aria-label="별점 5점">★★★★★</i></div><blockquote>세무사님께서 너무 친절하게 원하는걸 꼼꼼하게 잘 상담해주셨어요. 사업을 새로 시작하면서 모르는게 많았는데, 많이 도움받았어요 너무너무 감사합니다.</blockquote><figcaption>김** 님</figcaption></figure>
       </div>
     </div>
+    <div class="car-nav"><button type="button" class="rv-prev" aria-label="이전 후기"><svg class="i" style="transform:scaleX(-1)"><use href="#i-arrow"/></svg></button><button type="button" class="rv-next" aria-label="다음 후기"><svg class="i"><use href="#i-arrow"/></svg></button></div>
   </div>
 </section>
 
@@ -676,11 +799,48 @@
   const onScroll = () => header.classList.toggle('solid', window.scrollY > hero.offsetHeight - 90);
   onScroll();
   window.addEventListener('scroll', onScroll, { passive: true });
-  // 후기가 끊기지 않고 이어지도록 한 벌 복사하고, 개수에 맞춰 속도를 정한다
-  const run = document.querySelector('.reviews .run'), reviews = [...run.children];
-  reviews.forEach(el => { const copy = el.cloneNode(true); copy.setAttribute('aria-hidden', 'true'); run.append(copy); });
-  run.style.animationDuration = reviews.length * 11 + 's';
-  document.querySelector('.reviews').addEventListener('click', e => e.currentTarget.classList.toggle('paused'));
+  // 고객 후기: 끝나면 처음으로 이어지도록 한 벌 복사해 두고, 화면에 보일 때만 천천히 흐른다
+  {
+    const box = document.querySelector('.reviews'), run = box.querySelector('.run');
+    [...run.children].forEach(el => { const copy = el.cloneNode(true); copy.setAttribute('aria-hidden', 'true'); run.append(copy); });
+    // 9줄이 넘는 후기에만 '더 보기'를 단다
+    document.fonts.ready.then(() => run.querySelectorAll('.review').forEach(el => {
+      const q = el.querySelector('blockquote');
+      if (q.scrollHeight <= q.clientHeight + 4) return;
+      const b = document.createElement('button');
+      b.type = 'button'; b.textContent = '더 보기';
+      if (el.hasAttribute('aria-hidden')) b.tabIndex = -1;
+      b.addEventListener('click', () => { b.textContent = el.classList.toggle('open') ? '접기' : '더 보기'; hold(8000); });
+      q.after(b);
+    }));
+    const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
+    let hover = false, visible = false, resumeAt = 0, last = 0, pos = 0;
+    const hold = ms => resumeAt = performance.now() + ms;
+    box.addEventListener('mouseenter', () => hover = true);
+    box.addEventListener('mouseleave', () => hover = false);
+    ['touchstart', 'touchmove', 'wheel', 'keydown'].forEach(e => box.addEventListener(e, () => hold(4000), { passive: true }));
+    const move = dir => {
+      const half = run.scrollWidth / 2;
+      if (dir < 0 && box.scrollLeft < 400) box.scrollLeft += half;
+      hold(4000);
+      box.scrollBy({ left: dir * (run.children[0].offsetWidth + 24), behavior: 'smooth' });
+    };
+    document.querySelector('.rv-prev').addEventListener('click', () => move(-1));
+    document.querySelector('.rv-next').addEventListener('click', () => move(1));
+    new IntersectionObserver(es => visible = es[0].isIntersecting).observe(box);
+    const step = now => {
+      const dt = Math.min(now - last, 50); last = now;
+      const half = run.scrollWidth / 2;
+      if (visible && box.scrollLeft >= half + 800) box.scrollLeft -= half;
+      if (visible && !still && !hover && now > resumeAt) {
+        if (Math.abs(pos - box.scrollLeft) > 2) pos = box.scrollLeft;
+        pos += dt * 0.034;
+        box.scrollLeft = pos;
+      }
+      requestAnimationFrame(step);
+    };
+    requestAnimationFrame(step);
+  }
   document.querySelector('.menu-toggle').addEventListener('click', () => header.classList.toggle('open'));
   document.querySelectorAll('.menu a').forEach(a => a.addEventListener('click', () => header.classList.remove('open')));
 </script>
