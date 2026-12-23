@@ -54,7 +54,7 @@
     "closes": "18:00"
   }],
   "areaServed": { "@type": "Country", "name": "대한민국" },
-  "knowsAbout": ["기장·신고 대행", "법인세", "종합소득세", "부가가치세", "양도소득세", "상속세", "증여세", "경정청구", "창업·법인 설립", "세무조사 대응", "조세불복", "가업승계", "가족법인", "명의신탁주식 회수", "비상장주식 평가", "자기주식 취득"],
+  "knowsAbout": ["기장·신고 대행", "경리아웃소싱", "인력아웃소싱업 기장", "제조업 기장", "법인세", "종합소득세", "부가가치세", "양도소득세", "상속세", "증여세", "경정청구", "창업·법인 설립", "세무조사 대응", "조세불복", "가업승계", "가족법인", "명의신탁주식 회수", "비상장주식 평가", "자기주식 취득"],
   "employee": [
     {
       "@type": "Person",
@@ -96,6 +96,87 @@
     "https://www.instagram.com/theontax/",
     "https://soomgo.com/profile/users/9976269",
     "https://maps.google.com/?cid=1441978912784297545"
+  ]
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "@id": "https://theontax.com/#faq",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "안산이 아니어도 맡길 수 있나요?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "네, 가능합니다. 전국 어디서나 비대면으로 상담받고 맡기실 수 있습니다. 필요한 경우 전국 팔도에서 대면 상담도 가능합니다."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "비대면 상담은 어떻게 하나요?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "카카오톡 채널 「더온 세무회계」나 전화(031-507-7356)로 편하게 연락 주세요. 사업자등록증이나 최근 신고서가 있으면 카카오톡이나 이메일로 보내주시고, 없으면 그냥 문의하셔도 됩니다."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "상담은 세무사가 직접 하나요?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "네, 이준원·신유나 두 대표 세무사가 직접 상담합니다."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "예전에 신고한 내용도 봐주시나요?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "네, 자료를 보내주시면 따로 말씀하지 않으셔도 기존 신고 내역에 오류가 없는지부터 검토합니다. 잘못 신고했거나 빠뜨린 부분이 있으면 상담 때 알려드립니다."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "인력아웃소싱 업체도 기장을 맡길 수 있나요?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "네, 인력아웃소싱은 제조업과 함께 저희가 전문으로 기장하는 업종입니다."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "경리아웃소싱도 하나요?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "네, 현재 여러 업체의 경리 업무를 맡고 있습니다. 세금계산서와 미수금·미지급금 관리부터 월별 보고까지, 회사의 CFO 역할로 진행하고 있습니다."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "기장료와 신고 비용은 얼마인가요?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "매출과 업종, 직원 수에 따라 차이가 있습니다. 상황을 구체적으로 판단하여 투명하고 정직한 비용으로 안내드립니다."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "연도 중에 세무사를 바꿔도 되나요?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "네, 언제든 바꾸실 수 있습니다. 그동안의 장부와 신고 자료를 이어받아야 하는데, 어떤 자료가 필요한지는 상담 때 알려드립니다."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "상담만 받아도 되나요?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "물론입니다. 상담받으신 뒤 신중하게 결정하셔도 됩니다."
+      }
+    }
   ]
 }
 </script>
@@ -285,6 +366,16 @@
   .review button { align-self: flex-start; margin-top: 8px; padding: 4px 0; background: none; border: 0; font: inherit; font-size: 14.5px; font-weight: 600; color: var(--ink); text-decoration: underline; text-underline-offset: 4px; cursor: pointer; }
   .review figcaption { margin-top: auto; padding-top: 22px; font-size: 14px; opacity: .7; }
   @media (max-width: 760px) { .review { width: 300px; padding: 24px; margin-right: 16px; } }
+
+  .faq { max-width: 820px; margin: 0 auto; border-top: 1px solid var(--ink); }
+  .faq details { border-bottom: 1px solid var(--line); }
+  .faq summary { display: flex; justify-content: space-between; align-items: center; gap: 20px; padding: 22px 4px; cursor: pointer; list-style: none; }
+  .faq summary::-webkit-details-marker { display: none; }
+  .faq summary h3 { margin: 0; font: inherit; font-size: 18px; font-weight: 600; line-height: 1.5; color: var(--ink); }
+  .faq summary::after { content: "+"; flex: none; font-size: 24px; font-weight: 300; line-height: 1; color: var(--gold); }
+  .faq details[open] summary::after { content: "−"; }
+  .faq p { margin: 0; padding: 0 44px 26px 4px; font-size: 16.5px; line-height: 1.8; word-break: keep-all; }
+  @media (max-width: 760px) { .faq summary { padding: 18px 2px; } .faq summary h3 { font-size: 17px; } .faq p { padding: 0 20px 22px 2px; font-size: 16px; } }
 
   .contact { display: grid; grid-template-columns: 1fr 1fr; gap: 90px; }
   .contact h3 { font-family: var(--serif); font-weight: 500; font-size: clamp(24px, 2.4vw, 30px); color: var(--ink); margin: 0 0 16px; line-height: 1.5; }
@@ -559,6 +650,24 @@
 </section>
 
 <!-- 상담 · 오시는 길 -->
+<!-- 자주 묻는 질문: 문구를 고치면 head의 FAQPage 데이터도 똑같이 고친다 -->
+<section class="block hanji" id="faq">
+  <div class="wrap">
+    <div class="head"><div class="en">FAQ</div><h2>자주 묻는 질문</h2></div>
+    <div class="faq">
+      <details open><summary><h3>안산이 아니어도 맡길 수 있나요?</h3></summary><p>네, 가능합니다. 전국 어디서나 비대면으로 상담받고 맡기실 수 있습니다. 필요한 경우 전국 팔도에서 대면 상담도 가능합니다.</p></details>
+      <details><summary><h3>비대면 상담은 어떻게 하나요?</h3></summary><p>카카오톡 채널 「더온 세무회계」나 전화(031-507-7356)로 편하게 연락 주세요. 사업자등록증이나 최근 신고서가 있으면 카카오톡이나 이메일로 보내주시고, 없으면 그냥 문의하셔도 됩니다.</p></details>
+      <details><summary><h3>상담은 세무사가 직접 하나요?</h3></summary><p>네, 이준원·신유나 두 대표 세무사가 직접 상담합니다.</p></details>
+      <details><summary><h3>예전에 신고한 내용도 봐주시나요?</h3></summary><p>네, 자료를 보내주시면 따로 말씀하지 않으셔도 기존 신고 내역에 오류가 없는지부터 검토합니다. 잘못 신고했거나 빠뜨린 부분이 있으면 상담 때 알려드립니다.</p></details>
+      <details><summary><h3>인력아웃소싱 업체도 기장을 맡길 수 있나요?</h3></summary><p>네, 인력아웃소싱은 제조업과 함께 저희가 전문으로 기장하는 업종입니다.</p></details>
+      <details><summary><h3>경리아웃소싱도 하나요?</h3></summary><p>네, 현재 여러 업체의 경리 업무를 맡고 있습니다. 세금계산서와 미수금·미지급금 관리부터 월별 보고까지, 회사의 CFO 역할로 진행하고 있습니다.</p></details>
+      <details><summary><h3>기장료와 신고 비용은 얼마인가요?</h3></summary><p>매출과 업종, 직원 수에 따라 차이가 있습니다. 상황을 구체적으로 판단하여 투명하고 정직한 비용으로 안내드립니다.</p></details>
+      <details><summary><h3>연도 중에 세무사를 바꿔도 되나요?</h3></summary><p>네, 언제든 바꾸실 수 있습니다. 그동안의 장부와 신고 자료를 이어받아야 하는데, 어떤 자료가 필요한지는 상담 때 알려드립니다.</p></details>
+      <details><summary><h3>상담만 받아도 되나요?</h3></summary><p>물론입니다. 상담받으신 뒤 신중하게 결정하셔도 됩니다.</p></details>
+    </div>
+  </div>
+</section>
+
 <section class="block" id="contact">
   <div class="wrap">
     <div class="head"><div class="en">CONTACT</div><h2>상담 문의</h2></div>
@@ -572,6 +681,7 @@
         <div><dt>주소</dt><dd>경기도 안산시 광덕대로 187, 611호<br><a class="map" href="https://map.naver.com/p/entry/place/1398974269?placePath=%252Fhome%253Fentry%253Dplt&amp;searchType=place&amp;lng=126.8293438&amp;lat=37.3132703&amp;c=15.00,0,0,0,dh" target="_blank" rel="noopener">네이버 지도 <svg class="i"><use href="#i-arrow"/></svg></a></dd></div>
         <div><dt>전화</dt><dd><a href="tel:031-507-7356">031-507-7356</a></dd></div>
         <div><dt>이메일</dt><dd>theontax@theontax.com</dd></div>
+        <div><dt>상담 방법</dt><dd>전국 비대면 상담 (전화·카카오톡)<br>필요한 경우 전국 대면 상담</dd></div>
         <div><dt>상담 시간</dt><dd>평일 09:00 – 18:00</dd></div>
       </dl>
     </div>
