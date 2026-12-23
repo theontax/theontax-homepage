@@ -252,7 +252,8 @@
 
   /* 섹션 공통 */
   section.block { padding: 140px 0; }
-  section.hanji { background: var(--hanji); }
+  section.hanji { background: var(--hanji); }   /* 절세 도구·고객 후기 두 곳에만 쓴다 */
+  section.follow { padding-top: 0; scroll-margin-top: 140px; }   /* 앞 구역도 흰색일 때: 여백이 두 배가 되지 않게 */
   .head { text-align: center; margin-bottom: 72px; }
   .head .en { font-family: var(--latin); font-size: 15px; letter-spacing: 5px; color: var(--gold); font-weight: 600; }
   .head h2 { font-family: var(--serif); font-weight: 500; font-size: clamp(28px, 3vw, 38px); color: var(--ink); margin: 12px 0 0; letter-spacing: -.6px; }
@@ -444,6 +445,7 @@
     .wrap { padding: 0 16px; }
     .hero::before { background: linear-gradient(180deg, rgba(8,16,32,.55) 0%, rgba(8,16,32,.55) 50%, rgba(8,16,32,.72) 100%); }
     section.block { padding: 96px 0; }
+    section.follow { padding-top: 0; scroll-margin-top: 110px; }
     .head { margin-bottom: 52px; }
     .services, .services-3 { grid-template-columns: 1fr; }
     .svc, .svc + .svc, .services-3 .svc:nth-child(n) { padding: 30px 0 6px; border-left: 0; }
@@ -560,7 +562,7 @@
 </section>
 
 <!-- 업무분야 -->
-<section class="block hanji" id="services">
+<section class="block follow" id="services">
   <div class="wrap">
     <div class="head"><div class="en">PRACTICE AREAS</div><h2>업무분야</h2><p>사업의 시작부터 자산의 이전까지, 한 곳에서 책임집니다.</p></div>
 
@@ -651,7 +653,7 @@
 
 <!-- 상담 · 오시는 길 -->
 <!-- 자주 묻는 질문: 문구를 고치면 head의 FAQPage 데이터도 똑같이 고친다 -->
-<section class="block hanji" id="faq">
+<section class="block follow" id="faq">
   <div class="wrap">
     <div class="head"><div class="en">FAQ</div><h2>자주 묻는 질문</h2></div>
     <div class="faq">
@@ -668,7 +670,7 @@
   </div>
 </section>
 
-<section class="block" id="contact">
+<section class="block follow" id="contact">
   <div class="wrap">
     <div class="head"><div class="en">CONTACT</div><h2>상담 문의</h2></div>
     <div class="contact">
