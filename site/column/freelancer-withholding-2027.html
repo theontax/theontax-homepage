@@ -113,14 +113,11 @@
   .basis li { margin-bottom:3px; }
   .basis p { margin:0; }
 
-  .author { max-width:672px; margin:24px auto 0; padding:30px 0; border-top:1px solid var(--ink); border-bottom:1px solid var(--line); display:grid; grid-template-columns:84px 1fr auto; gap:22px; align-items:center; }
+  .author { max-width:672px; margin:24px auto 0; padding:30px 0; border-top:1px solid var(--ink); border-bottom:1px solid var(--line); display:grid; grid-template-columns:84px 1fr; gap:22px; align-items:center; }
   .author img { width:84px; height:100px; object-fit:cover; object-position:top; display:block; }
   .author b { font-family:var(--serif); font-weight:600; font-size:20px; color:var(--ink); }
-  .author p { margin:4px 0 0; font-size:14.5px; line-height:1.7; color:var(--muted); }
-  .btn { display:inline-block; background:var(--navy); color:#fff; text-decoration:none; font-weight:600; font-size:15.5px; padding:15px 26px; white-space:nowrap; }
-  .btn:hover { background:#00316F; }
 
-  .back { text-align:center; padding:52px 24px 90px; }
+  .back { display:flex; justify-content:center; flex-wrap:wrap; gap:18px 44px; padding:52px 24px 90px; }
   .back a { color:var(--ink); font-weight:600; font-size:15.5px; text-decoration:none; border-bottom:1px solid var(--ink); padding-bottom:5px; }
   .back a:hover { color:var(--gold-text); border-color:var(--gold); }
   footer { background:var(--navy); color:rgba(255,255,255,.72); font-size:14px; text-align:center; padding:38px 24px; line-height:1.9; }
@@ -136,7 +133,6 @@
     table { font-size:15px; } th, td { padding:12px 8px; }
     .author { margin:20px 20px 0; grid-template-columns:72px 1fr; gap:18px; }
     .author img { width:72px; height:88px; }
-    .author .btn { grid-column:1 / -1; text-align:center; }
   }
 </style>
 </head>
@@ -235,11 +231,10 @@
 
   <aside class="author">
     <img src="../assets/profile-1.jpg" alt="세무사 이준원">
-    <div><b>이준원</b><p>더온 세무회계 대표세무사<br>한국세무사고시회 비상임이사</p></div>
-    <a class="btn" href="https://pf.kakao.com/_xlhkrxj" target="_blank" rel="noopener">상담 신청하기</a>
+    <b>이준원 세무사</b>
   </aside>
 
-  <div class="back"><a href="../#insight">인사이트로 돌아가기</a></div>
+  <div class="back"><a href="https://blog.naver.com/leetax_" target="_blank" rel="noopener">블로그에서 더 보기</a><a href="../#insight">인사이트로 돌아가기</a></div>
 </main>
 
 <footer>더온 세무회계 · 경기도 안산시 광덕대로 187, 611호 · <span style="white-space:nowrap">031-507-7356</span><br>© 2026 THEON TAX ACCOUNTING. All rights reserved.</footer>
