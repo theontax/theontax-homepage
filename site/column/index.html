@@ -1,0 +1,123 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>세무 칼럼 | 더온 세무회계</title>
+<meta name="description" content="이준원 세무사가 쓰는 세무 칼럼입니다. 원천세, 부가가치세 등 사업자가 자주 묻는 세금 문제를 법령 원문으로 확인해 정리합니다.">
+<link rel="canonical" href="https://theontax.com/column/">
+<link rel="icon" href="../assets/logo-mark.svg">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="더온 세무회계">
+<meta property="og:title" content="세무 칼럼 | 더온 세무회계">
+<meta property="og:description" content="사업자가 자주 묻는 세금 문제를 법령 원문으로 확인해 정리합니다.">
+<meta property="og:url" content="https://theontax.com/column/">
+<meta property="og:image" content="https://theontax.com/assets/og-card.jpg">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+KR:wght@500;600&display=swap" rel="stylesheet">
+<style>
+  :root { --ink:#14243F; --navy:#002353; --gold:#B39046; --gold-text:#8A6A24; --yellow:#FFCD4A; --text:#3C4658; --muted:#667085; --line:#E6E2DA; --hanji:#F8F6F1; --serif:"Noto Serif KR",serif; }
+  * { box-sizing: border-box; }
+  body { margin:0; background:#fff; color:var(--text); font-family:"Pretendard",system-ui,"Malgun Gothic",sans-serif; font-size:17px; line-height:1.85; word-break:keep-all; overflow-wrap:break-word; -webkit-font-smoothing:antialiased; }
+  a { color:inherit; }
+  a:focus-visible { outline:2px solid var(--gold); outline-offset:3px; }
+
+  header.site { border-bottom:1px solid var(--line); }
+  .bar { max-width:1140px; margin:0 auto; padding:0 24px; height:76px; display:flex; align-items:center; justify-content:space-between; }
+  .brand { display:flex; align-items:center; gap:12px; text-decoration:none; color:var(--navy); font-weight:700; font-size:19px; letter-spacing:-.4px; }
+  .brand img { width:36px; height:36px; }
+  .bar .list { font-size:15px; text-decoration:none; color:var(--ink); }
+  .bar .list:hover { color:var(--gold-text); }
+
+  .title { background:var(--hanji); text-align:center; padding:84px 24px 72px; }
+  .cat { color:var(--gold-text); font-size:15px; font-weight:600; }
+  .title .rule { width:28px; height:1px; background:var(--gold); margin:18px auto 24px; }
+  h1 { font-family:var(--serif); font-weight:600; font-size:clamp(28px,4.2vw,42px); line-height:1.42; letter-spacing:-1px; color:var(--ink); margin:0 auto; max-width:760px; text-wrap:balance; }
+  .by { margin:26px 0 0; font-size:15px; color:var(--muted); }
+
+  .title { padding:72px 24px 60px; }
+  .title p { margin:18px 0 0; color:var(--muted); font-size:16px; }
+  main .wrap { max-width:960px; margin:0 auto; padding:52px 24px 100px; }
+  .filter { display:flex; flex-wrap:wrap; gap:6px 26px; margin-bottom:26px; }
+  .filter button { background:none; border:0; border-bottom:2px solid transparent; padding:6px 0; font:inherit; font-size:16px; color:var(--muted); cursor:pointer; }
+  .filter button:hover { color:var(--ink); }
+  .filter button[aria-pressed=true] { color:var(--ink); font-weight:600; border-color:var(--gold); }
+  .columns { border-top:1px solid var(--ink); }
+  .column { display:grid; grid-template-columns:110px 1fr auto; gap:28px; align-items:baseline; padding:32px 4px; border-bottom:1px solid var(--line); text-decoration:none; }
+  .column[hidden] { display:none; }
+  .pager { display:flex; flex-wrap:wrap; justify-content:center; gap:8px; margin-top:44px; }
+  .pager:empty { display:none; }
+  .pager button { min-width:42px; height:42px; background:none; border:1px solid transparent; font:inherit; font-size:16px; color:var(--muted); cursor:pointer; }
+  .pager button:hover { color:var(--ink); }
+  .pager button[aria-current=page] { border-color:var(--ink); color:var(--ink); font-weight:600; }
+  .column .cat { font-size:14.5px; }
+  .column h2 { font-family:var(--serif); font-weight:600; font-size:22px; line-height:1.5; letter-spacing:-.5px; color:var(--ink); margin:0 0 6px; }
+  .column:hover h2 { color:var(--gold-text); }
+  .column p { margin:0; font-size:16px; line-height:1.7; }
+  .column time { font-size:14px; color:var(--muted); }
+  footer { background:var(--navy); color:rgba(255,255,255,.72); font-size:14px; text-align:center; padding:38px 24px; line-height:1.9; }
+  @media (max-width:600px) {
+    .bar { height:66px; padding:0 18px; }
+    .brand { font-size:17px; } .brand img { width:32px; height:32px; }
+    .title { padding:50px 20px 42px; }
+    main .wrap { padding:34px 20px 70px; }
+    .column { grid-template-columns:1fr; gap:8px; padding:26px 0; }
+    .column h2 { font-size:20px; }
+  }
+</style>
+</head>
+<body>
+
+<header class="site">
+  <div class="bar">
+    <a class="brand" href="../"><img src="../assets/logo-mark.svg" alt="">더온 세무회계</a>
+    <a class="list" href="../">홈으로</a>
+  </div>
+</header>
+
+<main>
+  <div class="title">
+    <h1>세무 칼럼</h1>
+    <p>사업자가 자주 묻는 세금 문제를 법령 원문으로 확인해 정리합니다.</p>
+  </div>
+  <div class="wrap">
+    <div class="filter" role="group" aria-label="세목으로 골라 보기"></div>
+    <div class="columns">
+      <a class="column" href="marriage-registration-tax-2026.html"><span class="cat">소득세</span><div><h2>혼인신고, 올해 하는 것과 내년에 하는 것 중 무엇이 유리할까?</h2><p>맞벌이와 외벌이의 답이 다릅니다. 배우자 기본공제까지 함께 계산했습니다.</p></div><time datetime="2026-12-23">2026.12.23</time></a>
+      <a class="column" href="fake-tax-invoice-penalty.html"><span class="cat">부가가치세</span><div><h2>거래 없이 세금계산서만 받으면, 받은 쪽도 가산세를 낼까?</h2><p>받은 쪽도 공급가액의 4%입니다. 1,000만 원 사례로 실제 부담을 계산했습니다.</p></div><time datetime="2026-12-23">2026.12.23</time></a>
+      <a class="column" href="freelancer-withholding-2027.html"><span class="cat">원천세</span><div><h2>프리랜서 3.3%, 2027년부터 얼마를 떼야 할까?</h2><p>기준은 일한 날이 아니라 돈을 준 날입니다. 1월 첫 지급 전에 확인할 것을 정리했습니다.</p></div><time datetime="2026-12-23">2026.12.23</time></a>
+    </div>
+    <nav class="pager" aria-label="칼럼 페이지"></nav>
+  </div>
+</main>
+
+<footer>더온 세무회계 · 경기도 안산시 광덕대로 187, 611호 · <span style="white-space:nowrap">031-507-7356</span><br>© 2026 THEON TAX ACCOUNTING. All rights reserved.</footer>
+<script>
+  // 모든 칼럼 링크는 HTML에 그대로 두고, 화면에만 10개씩 나눠 보여준다. 세목 버튼도 목록에서 자동으로 만든다
+  const PER_PAGE = 10;
+  const list = [...document.querySelectorAll('.column')], filter = document.querySelector('.filter'), pager = document.querySelector('.pager');
+  const cat = el => el.querySelector('.cat').textContent.trim();
+  let current = '전체', page = 1;
+  function button(text, on) {
+    const b = document.createElement('button');
+    b.type = 'button'; b.textContent = text; b.onclick = on;
+    return b;
+  }
+  function show() {
+    const hits = list.filter(el => current === '전체' || cat(el) === current);
+    list.forEach(el => el.hidden = true);
+    hits.slice((page - 1) * PER_PAGE, page * PER_PAGE).forEach(el => el.hidden = false);
+    [...filter.children].forEach(b => b.setAttribute('aria-pressed', b.textContent === current));
+    const pages = Math.ceil(hits.length / PER_PAGE);
+    pager.replaceChildren(...(pages < 2 ? [] : Array.from({ length: pages }, (_, i) => {
+      const b = button(i + 1, () => { page = i + 1; show(); scrollTo({ top: 0 }); });
+      b.setAttribute('aria-label', (i + 1) + '페이지');
+      if (i + 1 === page) b.setAttribute('aria-current', 'page');
+      return b;
+    })));
+  }
+  ['전체', ...new Set(list.map(cat))].forEach(name => filter.append(button(name, () => { current = name; page = 1; show(); })));
+  show();
+</script>
+</body>
+</html>

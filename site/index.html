@@ -143,9 +143,9 @@
   .brand .on-dark { display: block; } .brand .on-light { display: none; }
   header.solid .brand .on-dark { display: none; } header.solid .brand .on-light { display: block; }
   .brand b { font-size: 22px; font-weight: 700; letter-spacing: -.4px; }
-  .menu { display: flex; align-items: center; gap: 48px; font-size: 16.5px; font-weight: 500; }
+  .menu { display: flex; align-items: center; gap: clamp(26px, 3.2vw, 48px); font-size: 16.5px; font-weight: 500; white-space: nowrap; }
   .menu a { opacity: .9; } .menu a:hover { opacity: 1; color: var(--gold); }
-  .menu .contact { border: 1px solid currentColor; padding: 10px 22px; opacity: 1; }
+  .menu .contact { display: block; border: 1px solid currentColor; padding: 10px 22px; opacity: 1; }
   header.solid .menu .contact { background: var(--navy); border-color: var(--navy); color: var(--white); }
   .menu-toggle { display: none; background: none; border: 0; color: inherit; cursor: pointer; padding: 6px; }
   .menu-toggle svg { width: 30px; height: 30px; }
@@ -235,6 +235,9 @@
   /* 인사이트 */
   /* 칼럼 목록: 새 칼럼은 .columns 맨 위에 한 줄씩 추가 */
   .sub { font-family: var(--serif); font-weight: 600; font-size: 20px; color: var(--ink); margin: 0 0 22px; }
+  .sub-row { display: flex; justify-content: space-between; align-items: baseline; }
+  .sub-row a { display: inline-flex; align-items: center; gap: 8px; font-size: 15px; font-weight: 600; color: var(--ink); }
+  .sub-row a:hover { color: var(--gold); }
   .columns { border-top: 1px solid var(--ink); margin-bottom: 76px; }
   .column { display: grid; grid-template-columns: 110px 1fr auto; gap: 28px; align-items: baseline; padding: 30px 4px; border-bottom: 1px solid var(--line); }
   .column .cat { font-size: 14px; font-weight: 600; color: var(--gold); }
@@ -375,6 +378,7 @@
       <a href="#about">소개</a>
       <a href="#services">업무분야</a>
       <a href="#tools">절세 도구</a>
+      <a href="column/">칼럼</a>
       <a href="#insight">인사이트</a>
       <a class="contact" href="#contact">상담 문의</a>
     </nav>
@@ -396,7 +400,7 @@
 <!-- 소개 -->
 <section class="block" id="about">
   <div class="wrap">
-    <div class="head"><div class="en">ABOUT</div><h2>사무소 소개</h2></div>
+    <div class="head"><div class="en">ABOUT</div><h2>소개</h2></div>
     <div class="intro">
       <p class="quote">숫자 뒤에 있는 사업과 가족의 이야기까지<br>함께 보는 세무사가 되겠습니다.</p>
       <p class="greet">더온 세무회계는 매달 바뀌는 세무 일정과 개정 세법 및 세무 이슈를 블로그에 직접 정리하며,<br>두 대표 세무사가 모든 상담을 직접 진행합니다.</p>
@@ -503,14 +507,14 @@
 <!-- 인사이트 -->
 <section class="block" id="insight">
   <div class="wrap">
-    <div class="head"><div class="en">INSIGHTS</div><h2>절세매니아</h2><p>매달 꼭 알아야 할 세무 일정과 절세 정보를 직접 정리합니다.</p></div>
-    <h3 class="sub">칼럼</h3>
+    <div class="head"><div class="en">INSIGHTS</div><h2>인사이트</h2><p>매달 꼭 알아야 할 세무 일정과 절세 정보를 직접 정리합니다.</p></div>
+    <div class="sub-row"><h3 class="sub">칼럼</h3><a href="column/">전체 보기 <svg class="i"><use href="#i-arrow"/></svg></a></div>
     <div class="columns">
       <a class="column" href="column/marriage-registration-tax-2026.html"><span class="cat">소득세</span><div><h4>혼인신고, 올해 하는 것과 내년에 하는 것 중 무엇이 유리할까?</h4><p>맞벌이와 외벌이의 답이 다릅니다. 배우자 기본공제까지 함께 계산했습니다.</p></div><time datetime="2026-12-23">2026.12.23</time></a>
       <a class="column" href="column/fake-tax-invoice-penalty.html"><span class="cat">부가가치세</span><div><h4>거래 없이 세금계산서만 받으면, 받은 쪽도 가산세를 낼까?</h4><p>받은 쪽도 공급가액의 4%입니다. 1,000만 원 사례로 실제 부담을 계산했습니다.</p></div><time datetime="2026-12-23">2026.12.23</time></a>
       <a class="column" href="column/freelancer-withholding-2027.html"><span class="cat">원천세</span><div><h4>프리랜서 3.3%, 2027년부터 얼마를 떼야 할까?</h4><p>기준은 일한 날이 아니라 돈을 준 날입니다. 1월 첫 지급 전에 확인할 것을 정리했습니다.</p></div><time datetime="2026-12-23">2026.12.23</time></a>
     </div>
-    <h3 class="sub">블로그</h3>
+    <h3 class="sub">블로그 · 절세매니아</h3>
     <div class="carousel">
       <div class="posts" id="posts" aria-label="최신 블로그 글"><!-- POSTS:START -->
         <a class="post" href="https://blog.naver.com/leetax_/224527744398" target="_blank" rel="noopener" title="혼인신고 올해 할까, 내년 할까? 결혼세액공제 100만원 12월 31일 종료"><div class="thumb"><img src="assets/blog/post-01.png" alt="" loading="lazy"></div><span class="cat">기장대리</span><h3>혼인신고 올해 할까, 내년 할까? 결혼세액공제 100만원 12월 31일 종료</h3><time>2026.12.23</time></a>
@@ -662,7 +666,7 @@
       ['.pr', 120],
       ['.svc', 120],
       ['.tools-note'],
-      ['.sub'],
+      ['.sub-row, .sub'],
       ['.column', 110],
       ['.post', 110],
       ['.car-nav, .more', 120],
