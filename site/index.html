@@ -609,38 +609,24 @@
     <div class="head"><div class="en">TAX TOOLS</div><h2>절세 도구</h2><p>결정하기 전에, 숫자부터 확인해 보세요.</p></div>
 
     <div class="tool-set">
-      <div class="svc-label"><span class="en">BUSINESS TAX</span><h3>사업자 세금</h3><p>이번 신고에 얼마가 나올지, 통장에 실제로 얼마가 남는지 미리 봅니다.</p></div>
+      <div class="svc-label"><span class="en">BUSINESS TAX</span><h3>사업자 세금</h3><p>이번 신고에 얼마가 나올지, 놓쳤을 때 얼마가 붙는지 미리 봅니다.</p></div>
       <div class="services services-3">
-        <a class="svc tool" href="calc/#cash">
+        <a class="svc tool" href="calc/vat.html">
           <div class="num">01</div>
-          <h3>세금 떼고 남는 돈</h3>
-          <p>매출은 느는데 통장은 왜 그대로일까요? 부가세·소득세·대출 원금까지 빼고 남는 돈을 봅니다.</p>
-          <small>부가세 · 소득세 · 4대보험 · 대출 상환</small>
+          <h3>부가세 미리 계산</h3>
+          <p>신고 전에 6개월 매출과 매입만 넣으면 낼 부가세가 나옵니다.</p>
+          <small>매출·매입세액 · 카드 매출세액공제</small>
           <span class="go">계산해 보기 <svg class="i"><use href="#i-arrow"/></svg></span>
         </a>
-        <a class="svc tool" href="calc/#income">
+        <a class="svc tool" href="calc/income-tax.html">
           <div class="num">02</div>
           <h3>종합소득세 · 노란우산</h3>
           <p>내년 5월에 낼 세금과, 노란우산공제로 줄어드는 금액을 함께 계산합니다.</p>
           <small>세율 구간 · 성실신고확인 기준 · 지방소득세</small>
           <span class="go">계산해 보기 <svg class="i"><use href="#i-arrow"/></svg></span>
         </a>
-        <a class="svc tool" href="calc/#vat">
+        <a class="svc tool" href="calc/penalty.html">
           <div class="num">03</div>
-          <h3>부가세 미리 계산</h3>
-          <p>신고 전에 6개월 매출과 매입만 넣으면 낼 부가세가 나옵니다.</p>
-          <small>매출·매입세액 · 카드 매출세액공제</small>
-          <span class="go">계산해 보기 <svg class="i"><use href="#i-arrow"/></svg></span>
-        </a>
-        <a class="svc tool" href="calc/#free">
-          <div class="num">04</div>
-          <h3>프리랜서 원천징수</h3>
-          <p>3.3%를 떼고 얼마를 보내야 할까요? 실지급액에서 계약 금액도 거꾸로 구합니다.</p>
-          <small>사업소득 3.3% · 기타소득 8.8%</small>
-          <span class="go">계산해 보기 <svg class="i"><use href="#i-arrow"/></svg></span>
-        </a>
-        <a class="svc tool" href="calc/#pen">
-          <div class="num">05</div>
           <h3>가산세</h3>
           <p>신고나 납부를 놓쳤다면, 오늘 바로잡을 때와 미룰 때의 차이를 확인하세요.</p>
           <small>무신고 · 과소신고 · 납부지연 · 기한 후 감면</small>
@@ -650,60 +636,122 @@
     </div>
 
     <div class="tool-set">
-      <div class="svc-label"><span class="en">PAYROLL</span><h3>직원 · 급여</h3><p>한 명을 뽑을 때 드는 돈부터 퇴직금까지, 사람에 드는 비용을 숫자로 봅니다.</p></div>
+      <div class="svc-label"><span class="en">PAYROLL</span><h3>직원 · 급여</h3><p>월급에서 떼는 돈부터 퇴직금까지, 사람에 드는 비용을 숫자로 봅니다.</p></div>
       <div class="services services-3">
-        <a class="svc tool" href="tools/labor-cost.html">
+        <a class="svc tool" href="calc/net-pay.html">
           <div class="num">01</div>
-          <h3>인건비 분석기<span class="lock">비밀번호</span></h3>
-          <p>직원 한 명을 뽑으면 매달 실제로 얼마가 나갈까요? 지원금까지 반영해 계산합니다.</p>
-          <small>4대보험 · 퇴직금 · 연차 · 식대<br>청년일자리도약장려금 · 두루누리 · 통합고용세액공제</small>
-          <span class="go">계산해 보기 <svg class="i"><use href="#i-arrow"/></svg></span>
-        </a>
-        <a class="svc tool" href="tools/insurance-check.html">
-          <div class="num">02</div>
-          <h3>4대보험 가입 판정기</h3>
-          <p>새 직원, 4대보험을 어디까지 넣어야 할까요? 나이와 근무 형태, 체류자격으로 확인합니다.</p>
-          <small>단시간·일용직 · 외국인 체류자격<br>대표자 · 신고기한 · 신청서 PDF</small>
-          <span class="go">확인해 보기 <svg class="i"><use href="#i-arrow"/></svg></span>
-        </a>
-        <a class="svc tool" href="calc/#pay">
-          <div class="num">03</div>
           <h3>월급 실수령</h3>
           <p>세전 월급에서 실수령액을, 약속한 실수령액에서 세전 월급을 구합니다.</p>
           <small>4대보험 · 근로소득세 · 회사 부담분</small>
           <span class="go">계산해 보기 <svg class="i"><use href="#i-arrow"/></svg></span>
         </a>
-        <a class="svc tool" href="calc/#retire">
+        <a class="svc tool" href="calc/freelancer.html">
+          <div class="num">02</div>
+          <h3>프리랜서 원천징수</h3>
+          <p>3.3%를 떼고 얼마를 보내야 할까요? 실지급액에서 계약 금액도 거꾸로 구합니다.</p>
+          <small>사업소득 3.3% · 기타소득 8.8%</small>
+          <span class="go">계산해 보기 <svg class="i"><use href="#i-arrow"/></svg></span>
+        </a>
+        <a class="svc tool" href="tools/insurance-check.html">
+          <div class="num">03</div>
+          <h3>4대보험 가입 판정기</h3>
+          <p>새 직원, 4대보험을 어디까지 넣어야 할까요? 나이와 근무 형태, 체류자격으로 확인합니다.</p>
+          <small>단시간·일용직 · 외국인 체류자격<br>대표자 · 신고기한 · 신청서 PDF</small>
+          <span class="go">확인해 보기 <svg class="i"><use href="#i-arrow"/></svg></span>
+        </a>
+        <a class="svc tool" href="calc/weekly-holiday.html">
           <div class="num">04</div>
+          <h3>주휴수당 · 연차</h3>
+          <p>시급과 근무시간만 넣으면 주휴수당 포함 월급과 연차 일수가 나옵니다.</p>
+          <small>최저임금 · 5인 미만 · 연차 발생 일수</small>
+          <span class="go">계산해 보기 <svg class="i"><use href="#i-arrow"/></svg></span>
+        </a>
+        <a class="svc tool" href="calc/severance.html">
+          <div class="num">05</div>
           <h3>퇴직금 · 퇴직소득세</h3>
           <p>퇴직금이 얼마이고 세금은 얼마일까요? 연금으로 받을 때 줄어드는 세금도 봅니다.</p>
           <small>평균임금 · 근속연수공제 · IRP 연금 수령</small>
           <span class="go">계산해 보기 <svg class="i"><use href="#i-arrow"/></svg></span>
         </a>
-        <a class="svc tool" href="calc/#labor">
-          <div class="num">05</div>
-          <h3>주휴수당 · 연차</h3>
-          <p>시급과 근무시간만 넣으면 주휴수당 포함 월급과 연차 일수가 나옵니다.</p>
-          <small>최저임금 · 5인 미만 · 연차 발생 일수</small>
+        <a class="svc tool" href="tools/labor-cost.html">
+          <div class="num">06</div>
+          <h3>인건비 분석기<span class="lock">비밀번호</span></h3>
+          <p>직원 한 명을 뽑으면 매달 실제로 얼마가 나갈까요? 지원금까지 반영해 계산합니다.</p>
+          <small>4대보험 · 퇴직금 · 연차 · 식대<br>청년일자리도약장려금 · 두루누리 · 통합고용세액공제</small>
           <span class="go">계산해 보기 <svg class="i"><use href="#i-arrow"/></svg></span>
         </a>
       </div>
     </div>
 
     <div class="tool-set">
-      <div class="svc-label"><span class="en">CORPORATE</span><h3>법인 · 대표</h3><p>법인으로 움직이는 돈, 나가기 전에 비교합니다.</p></div>
+      <div class="svc-label"><span class="en">CORPORATE</span><h3>법인 · 대표</h3><p>법인에서 어떻게 꺼낼지, 법인으로 바꿀지 나가기 전에 비교합니다.</p></div>
       <div class="services services-3">
-        <a class="svc tool" href="tools/car-purchase.html">
+        <a class="svc tool" href="calc/salary-dividend.html">
           <div class="num">01</div>
+          <h3>대표 급여 · 배당</h3>
+          <p>같은 금액을 가져가도 급여와 배당의 비율에 따라 세금이 달라집니다. 가장 적게 드는 조합을 찾습니다.</p>
+          <small>근로소득세 · 배당소득세 · 4대보험 · 법인세</small>
+          <span class="go">계산해 보기 <svg class="i"><use href="#i-arrow"/></svg></span>
+        </a>
+        <a class="svc tool" href="tools/loan-cleanup.html">
+          <div class="num">02</div>
+          <h3>가지급금 정리<span class="lock">비밀번호</span></h3>
+          <p>그대로 둘 때 해마다 새는 돈과, 상여·배당·퇴직금으로 정리할 때 드는 세금을 비교합니다.</p>
+          <small>인정이자 · 상여 · 배당 · 임원 퇴직금</small>
+          <span class="go">비교해 보기 <svg class="i"><use href="#i-arrow"/></svg></span>
+        </a>
+        <a class="svc tool" href="tools/car-purchase.html">
+          <div class="num">03</div>
           <h3>차량구매 분석기<span class="lock">비밀번호</span></h3>
           <p>사업용 차, 현금·할부·리스·렌트 중 어떤 방법이 대표님께 가장 적합할까요? 세금과 팔 때 부가세까지 넣어 비교합니다.</p>
           <small>업무용승용차 비용 한도 · 운행기록부<br>매입세액공제 · 매각 부가세 · 건보료</small>
           <span class="go">계산해 보기 <svg class="i"><use href="#i-arrow"/></svg></span>
         </a>
+        <a class="svc tool" href="calc/incorporation.html">
+          <div class="num">04</div>
+          <h3>법인전환</h3>
+          <p>개인과 법인의 세금 차이를 비교하고, 지금이 바꿀 때인지 다섯 가지 기준으로 점검합니다.</p>
+          <small>세금 비교 · 시기 점검<br>성실신고확인 · 대표 급여 4대보험 · 배당</small>
+          <span class="go">비교해 보기 <svg class="i"><use href="#i-arrow"/></svg></span>
+        </a>
       </div>
     </div>
 
-    <p class="tools-note"><b>비밀번호</b> 표시가 있는 도구는 <a href="https://pf.kakao.com/_xlhkrxj/chat" target="_blank" rel="noopener">카카오톡 채널 「더온 세무회계」</a> 채팅방을 열고<br>아래 메뉴에서 도구 이름을 누르시면 비밀번호가 바로 전송됩니다. 표시가 없는 계산기는 바로 쓰실 수 있습니다.</p>
+    <div class="tool-set">
+      <div class="svc-label"><span class="en">TAX CALCULATOR</span><h3>세금 계산기</h3><p>재산을 사고, 팔고, 물려줄 때의 세금을 금액만 넣어 바로 계산합니다.</p></div>
+      <div class="services services-3">
+        <a class="svc tool" href="calc/#gift">
+          <div class="num">01</div>
+          <h3>증여세</h3>
+          <p>관계별 공제와 혼인·출산 공제를 넣어 증여세를 계산합니다.</p>
+          <small>증여재산공제 · 10년 합산<br>사례 · 아파트 자녀 이전 비교</small>
+          <span class="go">계산해 보기 <svg class="i"><use href="#i-arrow"/></svg></span>
+        </a>
+        <a class="svc tool" href="calc/#inherit">
+          <div class="num">02</div>
+          <h3>상속세</h3>
+          <p>배우자와 자녀 수, 재산 구성에 따라 상속세가 얼마나 나올지 미리 봅니다.</p>
+          <small>일괄공제 · 배우자공제 · 금융재산 · 동거주택</small>
+          <span class="go">계산해 보기 <svg class="i"><use href="#i-arrow"/></svg></span>
+        </a>
+        <a class="svc tool" href="calc/#cgt">
+          <div class="num">03</div>
+          <h3>양도소득세</h3>
+          <p>보유·거주 기간과 주택 수에 따라 달라지는 양도세를 계산합니다.</p>
+          <small>1세대 1주택 비과세 · 장기보유특별공제 · 중과</small>
+          <span class="go">계산해 보기 <svg class="i"><use href="#i-arrow"/></svg></span>
+        </a>
+        <a class="svc tool" href="calc/#acq">
+          <div class="num">04</div>
+          <h3>취득세</h3>
+          <p>주택 수와 가격에 따라 1%에서 12%까지. 부가되는 세금과 감면까지 계산합니다.</p>
+          <small>지방교육세 · 농어촌특별세 · 생애최초 감면</small>
+          <span class="go">계산해 보기 <svg class="i"><use href="#i-arrow"/></svg></span>
+        </a>
+      </div>
+    </div>
+
+    <p class="tools-note"><b>비밀번호</b> 표시가 있는 도구는 <a href="https://pf.kakao.com/_xlhkrxj/chat" target="_blank" rel="noopener">카카오톡 채널 「더온 세무회계」</a> 채팅방을 열고<br>아래 메뉴에서 도구 이름을 누르시면 비밀번호가 바로 전송됩니다. 표시가 없는 도구는 바로 쓰실 수 있습니다.</p>
   </div>
 </section>
 
