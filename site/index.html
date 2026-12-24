@@ -315,18 +315,34 @@
   .tools-note a { color: var(--ink); font-weight: 600; border-bottom: 1px solid var(--ink); }
 
   /* 인사이트 */
-  /* 칼럼 목록: 새 칼럼은 .columns 맨 위에 한 줄씩 추가 */
+  /* 칼럼 목록: 새 칼럼은 .columns 맨 위에 한 줄씩 추가하고 지난 칼럼은 지우지 않는다. 나눠 보여주기는 자동 */
   .sub { font-family: var(--serif); font-weight: 600; font-size: 20px; color: var(--ink); margin: 0 0 22px; }
-  .sub-row { display: flex; justify-content: space-between; align-items: baseline; }
-  .sub-row a { display: inline-flex; align-items: center; gap: 8px; font-size: 15px; font-weight: 600; color: var(--ink); }
-  .sub-row a:hover { color: var(--gold); }
-  .columns { border-top: 1px solid var(--ink); margin-bottom: 76px; }
-  .column { display: grid; grid-template-columns: 110px 1fr auto; gap: 28px; align-items: baseline; padding: 30px 4px; border-bottom: 1px solid var(--line); }
+  .columns { display: grid; grid-template-columns: 1fr 1fr; align-content: start; border-top: 1px solid var(--ink); }
+  .column { display: grid; grid-template-columns: auto 1fr; gap: 10px 14px; align-content: start; align-items: baseline; padding: 30px 44px 30px 4px; border-bottom: 1px solid var(--line); }
+  .column:nth-child(even) { padding: 30px 4px 30px 44px; border-left: 1px solid var(--line); }
+  .column[hidden] { display: none; }
+  .column.soon { min-height: 200px; align-content: center; justify-content: center; grid-template-columns: auto; font-size: 15px; color: var(--muted); }
   .column .cat { font-size: 14px; font-weight: 600; color: var(--gold); }
-  .column h4 { font-family: var(--serif); font-weight: 600; font-size: 21px; line-height: 1.5; color: var(--ink); margin: 0 0 6px; transition: color .2s; }
+  .column div { grid-column: 1 / -1; grid-row: 2; }
+  .column h4 { font-family: var(--serif); font-weight: 600; font-size: 20px; line-height: 1.5; color: var(--ink); margin: 0 0 6px; transition: color .2s; }
   .column:hover h4 { color: var(--gold); }
   .column p { margin: 0; font-size: 15.5px; }
   .column time { font-size: 13.5px; color: var(--muted); }
+  .col-foot { display: flex; flex-direction: column; align-items: center; gap: 22px; margin: 36px 0 84px; }
+  .col-pager { display: flex; justify-content: center; gap: 6px; }
+  .col-pager:empty { display: none; }
+  .col-pager button { min-width: 42px; height: 42px; display: grid; place-items: center; background: none; border: 1px solid transparent; font: inherit; font-size: 16px; color: var(--muted); cursor: pointer; }
+  .col-pager button:hover { color: var(--ink); }
+  .col-pager button[aria-current=page] { border-color: var(--ink); color: var(--ink); font-weight: 600; }
+  .col-pager button:disabled { opacity: .3; cursor: default; }
+  .col-pager .prev svg { transform: rotate(180deg); }
+  .col-all { display: inline-flex; align-items: center; gap: 8px; font-size: 15.5px; font-weight: 600; color: var(--ink); }
+  .col-all:hover { color: var(--gold); }
+  @media (max-width: 860px) {
+    .columns { grid-template-columns: 1fr; }
+    .column, .column:nth-child(even) { padding: 24px 0; border-left: 0; }
+    .column.soon { display: none; }
+  }
   /* 최신 글 슬라이드: 옆으로 넘기거나 자동으로 한 칸씩 넘어간다 */
   .posts { --gap: 28px; --per: 4; display: flex; gap: var(--gap); overflow-x: auto; scroll-snap-type: x mandatory; scroll-behavior: smooth; scrollbar-width: none; overscroll-behavior-x: contain; }
   .posts::-webkit-scrollbar { display: none; }
@@ -451,9 +467,8 @@
     .svc, .svc + .svc, .services-3 .svc:nth-child(n) { padding: 30px 0 6px; border-left: 0; }
     .pnum { font-size: 44px; }
     .svc + .svc { border-top: 1px solid var(--line); }
-    .column { grid-template-columns: 1fr; gap: 8px; padding: 24px 0; }
     .column h4 { font-size: 19px; }
-    .columns { margin-bottom: 60px; }
+    .col-foot { margin: 28px 0 64px; }
     .posts { --gap: 16px; --per: 1.4; }
     .car-progress { width: 140px; }
     .post h3 { font-size: 15px; }
@@ -621,11 +636,16 @@
 <section class="block" id="insight">
   <div class="wrap">
     <div class="head"><div class="en">INSIGHTS</div><h2>인사이트</h2><p>매달 꼭 알아야 할 세무 일정과 절세 정보를 직접 정리합니다.</p></div>
-    <div class="sub-row"><h3 class="sub">칼럼</h3><a href="column/">전체 보기 <svg class="i"><use href="#i-arrow"/></svg></a></div>
+    <h3 class="sub">칼럼</h3>
     <div class="columns">
       <a class="column" href="column/yellow-umbrella-deduction-2026.html"><span class="cat">소득세</span><div><h4>노란우산공제, 12월에 더 내면 올해 소득공제를 받을 수 있을까?</h4><p>그해에 낸 부금만 공제합니다. 소득 구간별 한도와 줄어드는 세금을 계산했습니다.</p></div><time datetime="2026-12-24">2026.12.24</time></a>
       <a class="column" href="column/marriage-registration-tax-2026.html"><span class="cat">소득세</span><div><h4>혼인신고, 올해 하는 것과 내년에 하는 것 중 무엇이 유리할까?</h4><p>맞벌이와 외벌이의 답이 다릅니다. 배우자 기본공제까지 함께 계산했습니다.</p></div><time datetime="2026-12-23">2026.12.23</time></a>
       <a class="column" href="column/fake-tax-invoice-penalty.html"><span class="cat">부가가치세</span><div><h4>거래 없이 세금계산서만 받으면, 받은 쪽도 가산세를 낼까?</h4><p>받은 쪽도 공급가액의 4%입니다. 1,000만 원 사례로 실제 부담을 계산했습니다.</p></div><time datetime="2026-12-23">2026.12.23</time></a>
+      <a class="column" href="column/freelancer-withholding-2027.html"><span class="cat">원천세</span><div><h4>프리랜서 3.3%, 2027년부터 얼마를 떼야 할까?</h4><p>기준은 일한 날이 아니라 돈을 준 날입니다. 1월 첫 지급 전에 확인할 것을 정리했습니다.</p></div><time datetime="2026-12-23">2026.12.23</time></a>
+    </div>
+    <div class="col-foot">
+      <nav class="col-pager" aria-label="칼럼 페이지"></nav>
+      <a class="col-all" href="column/"><span>칼럼 전체 보기</span> <svg class="i"><use href="#i-arrow"/></svg></a>
     </div>
     <h3 class="sub">블로그</h3>
     <div class="carousel">
@@ -962,6 +982,48 @@
   document.querySelectorAll('.menu a').forEach(a => a.addEventListener('click', () => header.classList.remove('open')));
 </script>
 <script>
+  // 칼럼: 링크는 HTML에 모두 두고 화면에만 나눠 보여준다 (PC 6개, 휴대폰 3개씩)
+  (() => {
+    const box = document.querySelector('.columns'), pager = document.querySelector('.col-pager');
+    const list = [...box.children], small = matchMedia('(max-width: 860px)');
+    const icon = '<svg class="i"><use href="#i-arrow"/></svg>';
+    let page = 1;
+    // PC에서 6개가 안 되면 남는 칸을 채워 3칸 | 3칸을 유지한다. 칼럼이 늘면 저절로 없어진다
+    for (let i = list.length; i < 6; i++) {
+      const d = document.createElement('div');
+      d.className = 'column soon'; d.textContent = '다음 칼럼 준비 중';
+      box.append(d);
+    }
+    document.querySelector('.col-all span').textContent = `칼럼 전체 보기 (${list.length}개)`;
+    function show(turned) {
+      const per = small.matches ? 3 : 6, pages = Math.ceil(list.length / per);
+      page = Math.min(page, pages);
+      list.forEach((el, i) => {
+        el.hidden = Math.ceil((i + 1) / per) !== page;
+        if (turned) el.classList.add('in');
+      });
+      // 넘긴 뒤 목록 첫 줄이 화면 위로 벗어나 있으면 목록 처음으로 맞춘다
+      const top = box.getBoundingClientRect().top;
+      if (turned && top < 100) scrollTo({ top: scrollY + top - 170, behavior: 'smooth' });
+      if (pages < 2) return pager.replaceChildren();
+      const make = (html, to, label, cls) => {
+        const b = document.createElement('button');
+        b.type = 'button'; b.innerHTML = html; b.className = cls || ''; b.setAttribute('aria-label', label);
+        b.disabled = to < 1 || to > pages;
+        if (!cls && to === page) b.setAttribute('aria-current', 'page');
+        b.onclick = () => { page = to; show(true); (pager.querySelector(cls ? `.${cls}:enabled` : '[aria-current]') || pager.querySelector('[aria-current]')).focus({ preventScroll: true }); };
+        return b;
+      };
+      const n = Math.min(5, pages), from = Math.max(1, Math.min(page - 2, pages - n + 1));
+      pager.replaceChildren(make(icon, page - 1, '이전 페이지', 'prev'),
+        ...Array.from({ length: n }, (_, i) => make(from + i, from + i, `${from + i}페이지`)),
+        make(icon, page + 1, '다음 페이지', 'next'));
+    }
+    small.addEventListener('change', () => { page = 1; show(); });
+    show();
+  })();
+</script>
+<script>
   // 스크롤 등장 효과
   (() => {
     // 큰 제목: 줄 단위로 나눠 가려진 틈에서 올라오게
@@ -982,7 +1044,7 @@
       ['.pr', 120],
       ['.svc', 120],
       ['.tools-note'],
-      ['.sub-row, .sub'],
+      ['.sub, .col-foot'],
       ['.column', 110],
       ['.post', 110],
       ['.car-nav, .more', 120],
